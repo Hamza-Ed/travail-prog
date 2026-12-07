@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="CentreLoisirs.Pages.DetailsActivite"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:CentreLoisirs.Pages"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="30" Spacing="20">
+
+            <!-- Titre -->
+            <StackPanel Spacing="5">
+                <TextBlock
+                    Text="Détails de l'activité"
+                    FontSize="30"
+                    FontWeight="Bold"/>
+
+                <TextBlock
+                    Text="Informations complètes et séances proposées"
+                    Foreground="Gray"
+                    FontSize="14"/>
+            </StackPanel>
+
+            <!-- Informations générales -->
+            <Border
+                Background="White"
+                CornerRadius="12"
+                Padding="20">
+
+                <Grid ColumnSpacing="25">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="3*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Image -->
+                    <Border
+                        Grid.Column="0"
+                        CornerRadius="10"
+                        Height="230">
+
+                        <Image
+                            x:Name="imgActivite"
+                            Stretch="UniformToFill"/>
+                    </Border>
+
+                    <!-- Informations -->
+                    <StackPanel
+                        Grid.Column="1"
+                        Spacing="12">
+
+                        <TextBlock
+                            x:Name="txtNom"
+                            FontSize="28"
+                            FontWeight="Bold"/>
+
+                        <TextBlock
+                            x:Name="txtId"
+                            Foreground="Gray"/>
+
+                        <TextBlock
+                            x:Name="txtCategorie"
+                            FontSize="16"/>
+
+                        <TextBlock
+                            Text="URL de l'image"
+                            Foreground="Gray"/>
+
+                        <TextBlock
+                            x:Name="txtImageUrl"
+                            TextWrapping="Wrap"/>
+
+                        <Rectangle
+                            Height="1"
+                            Fill="#DDDDDD"
+                            Margin="0,5"/>
+
+                        <TextBlock
+                            Text="Coût par participant"
+                            Foreground="Gray"/>
+
+                        <TextBlock
+                            x:Name="txtCout"
+                            FontSize="20"
+                            FontWeight="SemiBold"/>
+
+                        <TextBlock
+                            Text="Prix de vente par participant"
+                            Foreground="Gray"/>
+
+                        <TextBlock
+                            x:Name="txtPrix"
+                            FontSize="20"
+                            FontWeight="SemiBold"/>
+
+                        <TextBlock
+                            Text="Bénéfice par participant"
+                            Foreground="Gray"/>
+
+                        <TextBlock
+                            x:Name="txtBenefice"
+                            FontSize="20"
+                            FontWeight="Bold"
+                            Foreground="Green"/>
+
+                        <TextBlock
+                            Text="Note moyenne"
+                            Foreground="Gray"/>
+
+                        <TextBlock
+                            x:Name="txtMoyenne"
+                            FontSize="22"
+                            FontWeight="Bold"
+                            Foreground="#D69E00"/>
+
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Bouton retour -->
+            <Button
+                Content="Retour"
+                HorizontalAlignment="Left"
+                Width="150"
+                Click="BtnRetour_Click"/>
+
+            <TextBlock
+                x:Name="txtErreur"
+                Foreground="Red"
+                TextWrapping="Wrap"/>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

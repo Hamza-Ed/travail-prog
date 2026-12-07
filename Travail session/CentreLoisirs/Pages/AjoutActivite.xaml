@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="CentreLoisirs.Pages.AjoutActivite"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:CentreLoisirs.Pages"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Margin="25">
+
+        <Border Background="White"
+                CornerRadius="15"
+                Padding="30">
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+                <StackPanel>
+
+                    <TextBlock Text="Ajouter une activité"
+                               FontSize="27"
+                               FontWeight="Bold"
+                               Foreground="#24324A"
+                               Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Veuillez remplir les informations de l'activité."
+                               Foreground="Gray"
+                               Margin="0,0,0,25"/>
+
+                    <!-- NOM -->
+                    <TextBlock Text="Nom de l'activité"
+                               FontWeight="SemiBold"/>
+
+                    <TextBox x:Name="txtNom"
+                             Height="38"
+                             Padding="8"
+                             Margin="0,5,0,0"/>
+
+                    <TextBlock x:Name="errNom"
+                               Foreground="Red"
+                               FontSize="12"/>
+
+                    <!-- IMAGE -->
+                    <TextBlock Text="URL de l'image"
+                               FontWeight="SemiBold"
+                               Margin="0,12,0,0"/>
+
+                    <TextBox x:Name="txtImage"
+                             Height="38"
+                             Padding="8"
+                             Margin="0,5,0,0"/>
+
+                    <TextBlock x:Name="errImage"
+                               Foreground="Red"
+                               FontSize="12"/>
+
+                    <!-- COUT -->
+                    <TextBlock Text="Coût par participant ($)"
+                               FontWeight="SemiBold"
+                               Margin="0,12,0,0"/>
+
+                    <TextBox x:Name="txtCout"
+                             Height="38"
+                             Padding="8"
+                             Margin="0,5,0,0"/>
+
+                    <TextBlock x:Name="errCout"
+                               Foreground="Red"
+                               FontSize="12"/>
+
+                    <!-- PRIX -->
+                    <TextBlock Text="Prix par participant ($)"
+                               FontWeight="SemiBold"
+                               Margin="0,12,0,0"/>
+
+                    <TextBox x:Name="txtPrix"
+                             Height="38"
+                             Padding="8"
+                             Margin="0,5,0,0"/>
+
+                    <TextBlock x:Name="errPrix"
+                               Foreground="Red"
+                               FontSize="12"/>
+
+                    <!-- CATEGORIE -->
+                    <TextBlock Text="Catégorie"
+                               FontWeight="SemiBold"
+                               Margin="0,12,0,0"/>
+
+                    <ComboBox x:Name="cmbCategorie"
+                              Height="38"
+                              Padding="8"
+                              Margin="0,5,0,0"
+                              DisplayMemberPath="NomCategorie"/>
+
+                    <TextBlock x:Name="errCategorie"
+                               Foreground="Red"
+                               FontSize="12"/>
+
+                    <!-- MESSAGE -->
+                    <TextBlock x:Name="txtMessage"
+                               Foreground="Red"
+                               TextWrapping="Wrap"
+                               Margin="0,10,0,10"/>
+
+                    <!-- BOUTONS -->
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                Margin="0,15,0,0">
+
+                        <Button Content="Annuler"
+                                Width="110"
+                                Height="40"
+                                Margin="0,0,10,0"
+                                Click="Annuler_Click"/>
+
+                        <Button Content="Ajouter"
+                                Width="130"
+                                Height="40"
+                                Background="#2563EB"
+                                Foreground="White"
+                                FontWeight="Bold"
+                                Click="Ajouter_Click"/>
+
+                    </StackPanel>
+
+                </StackPanel>
+
+            </ScrollViewer>
+
+        </Border>
+
+    </Grid>
+</Page>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="CentreLoisirs.Pages.ModificationCategorie"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:CentreLoisirs.Pages"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel
+            Padding="30"
+            Spacing="20"
+            MaxWidth="550"
+            HorizontalAlignment="Center">
+
+            <!-- TITRE -->
+            <StackPanel Spacing="5">
+                <TextBlock
+                    Text="Modifier une catégorie"
+                    FontSize="30"
+                    FontWeight="Bold"
+                    HorizontalAlignment="Center"/>
+
+                <TextBlock
+                    Text="Modifiez les informations de cette catégorie."
+                    Foreground="Gray"
+                    FontSize="14"
+                    TextWrapping="Wrap"
+                    HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- FORMULAIRE -->
+            <Border
+                Background="White"
+                CornerRadius="12"
+                Padding="25">
+
+                <StackPanel Spacing="15">
+
+                    <!-- NOM -->
+                    <StackPanel Spacing="5">
+                        <TextBlock
+                            Text="Nom de la catégorie"
+                            FontWeight="SemiBold"
+                            FontSize="15"/>
+
+                        <TextBox
+                            x:Name="txtNom"
+                            PlaceholderText="Entrez le nom de la catégorie"/>
+                    </StackPanel>
+
+                    <!-- MESSAGE D'ERREUR -->
+                    <TextBlock
+                        x:Name="txtErreur"
+                        Foreground="Red"
+                        FontSize="13"
+                        TextWrapping="Wrap"/>
+
+                    <!-- BOUTONS -->
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button
+                            Grid.Column="0"
+                            Content="Annuler"
+                            HorizontalAlignment="Stretch"
+                            Click="BtnAnnuler_Click"/>
+
+                        <Button
+                            Grid.Column="1"
+                            Content="Enregistrer"
+                            HorizontalAlignment="Stretch"
+                            Background="#2563EB"
+                            Foreground="White"
+                            Click="BtnModifier_Click"/>
+                    </Grid>
+
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>
