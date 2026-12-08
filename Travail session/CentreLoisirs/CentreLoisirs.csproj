@@ -12,19 +12,20 @@
     <UseWinUI>true</UseWinUI>
     <WinUISDKReferences>false</WinUISDKReferences>
     <EnableMsixTooling>true</EnableMsixTooling>
+    <EnableWinAppRunSupport>true</EnableWinAppRunSupport>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
     <None Remove="Pages\AffichageActivite.xaml" />
-    <None Remove="Pages\AffichageCategorie.xaml" />
+    <None Remove="Pages\AffichageTypeActivite.xaml" />
     <None Remove="Pages\AffichageSeance.xaml" />
     <None Remove="Pages\AjoutActivite.xaml" />
-    <None Remove="Pages\AjoutCategorie.xaml" />
+    <None Remove="Pages\AjoutTypeActivite.xaml" />
     <None Remove="Pages\AjoutSeance.xaml" />
     <None Remove="Pages\DetailsActivite.xaml" />
     <None Remove="Pages\ModificationActivite.xaml" />
-    <None Remove="Pages\ModificationCategorie.xaml" />
+    <None Remove="Pages\ModificationTypeActivite.xaml" />
     <None Remove="Pages\ModificationSeance.xaml" />
   </ItemGroup>
 
@@ -83,17 +84,17 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <Page Update="Pages\ModificationCategorie.xaml">
+    <Page Update="Pages\ModificationTypeActivite.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <Page Update="Pages\AjoutCategorie.xaml">
+    <Page Update="Pages\AjoutTypeActivite.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <Page Update="Pages\AffichageCategorie.xaml">
+    <Page Update="Pages\AffichageTypeActivite.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>

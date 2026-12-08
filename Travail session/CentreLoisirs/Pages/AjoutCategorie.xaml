@@ -17,13 +17,13 @@
 
             <!-- TITRE -->
             <TextBlock
-                Text="Ajouter une catégorie"
+                Text="Ajouter un type d'activité"
                 FontSize="30"
                 FontWeight="Bold"
                 HorizontalAlignment="Center"/>
 
             <TextBlock
-                Text="Remplissez les informations pour créer une nouvelle catégorie."
+                Text="Remplissez les informations pour créer un nouveau type d'activité."
                 Foreground="Gray"
                 TextWrapping="Wrap"
                 HorizontalAlignment="Center"/>
@@ -39,7 +39,7 @@
                     <!-- NOM -->
                     <StackPanel Spacing="5">
                         <TextBlock
-                            Text="Nom de la catégorie"
+                            Text="Nom du type d'activité"
                             FontWeight="SemiBold"/>
 
                         <TextBox

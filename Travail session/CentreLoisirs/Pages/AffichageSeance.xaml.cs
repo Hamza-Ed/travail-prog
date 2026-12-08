@@ -86,7 +86,7 @@ namespace CentreLoisirs.Pages
                     Title = "Supprimer une séance",
 
                     Content = "Voulez-vous vraiment supprimer la séance de "
-                              + seance.NomActivite + " du "
+                              //+ seance.NomActivite + " du " IMPORTANT on devra faire un join 
                               + seance.DebutTexte + " ? "
                               + "Les inscriptions seront aussi supprimées.",
 

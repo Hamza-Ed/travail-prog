@@ -14,12 +14,12 @@
             <!-- TITRE -->
             <StackPanel Spacing="5">
                 <TextBlock
-                    Text="Gestion des catégories"
+                        Text="Gestion des types d'activités"
                     FontSize="30"
                     FontWeight="Bold"/>
 
                 <TextBlock
-                    Text="Consultez, recherchez et gérez les catégories d'activités."
+                        Text="Consultez, recherchez et gérez les types d'activités."
                     FontSize="14"
                     Foreground="Gray"/>
             </StackPanel>
@@ -33,14 +33,14 @@
                 <StackPanel Spacing="15">
 
                     <TextBlock
-                        Text="Rechercher une catégorie"
+                        Text="Rechercher un type d'activité"
                         FontSize="18"
                         FontWeight="SemiBold"/>
 
                     <TextBox
-                        x:Name="RechercheCategorie"
+                        x:Name="RechercheTypeActivite"
                         PlaceholderText="Rechercher par nom..."
-                        TextChanged="RechercheCategorie_TextChanged"/>
+                        TextChanged="RechercheTypeActivite_TextChanged"/>
 
                     <Grid ColumnSpacing="10">
                         <Grid.ColumnDefinitions>
@@ -56,9 +56,9 @@
 
                         <Button
                             Grid.Column="1"
-                            Content="+ Ajouter une catégorie"
+                            Content="+ Ajouter un type d'activité"
                             HorizontalAlignment="Stretch"
-                            Click="AjouterCategorie_Click"
+                            Click="AjouterTypeActivite_Click"
                             Background="#2563EB"
                             Foreground="White"/>
                     </Grid>
@@ -73,19 +73,19 @@
                 Foreground="#2563EB"
                 TextWrapping="Wrap"/>
 
-            <!-- LISTE DES CATEGORIES -->
+            <!-- LISTE DES TYPES D'ACTIVITE -->
             <StackPanel Spacing="10">
 
                 <TextBlock
-                    Text="Liste des catégories"
+                    Text="Liste des types d'activités"
                     FontSize="22"
                     FontWeight="Bold"/>
 
                 <ListView
-                    x:Name="ListeCategories"
+                    x:Name="ListeTypeActivites"
                     IsItemClickEnabled="True"
                     SelectionMode="None"
-                    ItemClick="ListeCategories_ItemClick">
+                    ItemClick="ListeTypeActivites_ItemClick">
 
                     <ListView.ItemTemplate>
                         <DataTemplate>
@@ -110,7 +110,7 @@
                                         VerticalAlignment="Center">
 
                                         <TextBlock
-                                            Text="{Binding NomCategorie}"
+                                            Text="{Binding NomType}"
                                             FontSize="20"
                                             FontWeight="Bold"
                                             Foreground="#1E293B"/>
@@ -129,14 +129,14 @@
                                         <Button
                                             Content="Modifier"
                                             Click="Modifier_Click"
-                                            Tag="{Binding IdCategorie}"/>
+                                            Tag="{Binding IdTypeActivite}"/>
 
                                         <Button
                                             Content="Supprimer"
                                             Click="Supprimer_Click"
                                             Background="#FEE2E2"
                                             Foreground="#B91C1C"
-                                            Tag="{Binding IdCategorie}"/>
+                                            Tag="{Binding IdTypeActivite}"/>
 
                                     </StackPanel>
 

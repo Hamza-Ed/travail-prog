@@ -26,7 +26,7 @@ namespace CentreLoisirs.Pages
     public sealed partial class ModificationCategorie : Page
     {
 
-        private int CategorieId;
+        private int TypeActiviteId;
 
         public ModificationCategorie()
         {
@@ -40,51 +40,51 @@ namespace CentreLoisirs.Pages
 
             if (e.Parameter is not int id)
             {
-                txtErreur.Text = "Impossible de déterminer la catégorie à modifier.";
+                txtErreur.Text = "Impossible de déterminer le type d'activité à modifier.";
                 return;
             }
 
-            CategorieId = id;
-            Categorie categorie = CategorieSingleton.Instance.GetCategories()
-                .FirstOrDefault(c => c.IdCategorie == CategorieId);
-            if (categorie == null)
+            TypeActiviteId = id;
+            TypeActivite typeActivite = CategorieSingleton.Instance.GetTypeActivites()
+                .FirstOrDefault(c => c.IdTypeActivite == TypeActiviteId);
+            if (typeActivite == null)
             {
-                txtErreur.Text = "Impossible de charger cette catégorie.";
+                txtErreur.Text = "Impossible de charger ce type d'activité.";
                 return;
             }
 
-            txtNom.Text = categorie.NomCategorie;
+            txtNom.Text = typeActivite.NomType;
         }
 
         private void BtnAnnuler_Click(object sender, RoutedEventArgs e)
         {
-            Frame.Navigate(typeof(AffichageActivite));
+            Frame.Navigate(typeof(AffichageCategorie));
         }
 
         private void BtnModifier_Click(object sender, RoutedEventArgs e)
         {
-            if (CategorieId <= 0)
+            if (TypeActiviteId <= 0)
             {
-                txtErreur.Text = "Impossible de déterminer la catégorie à modifier.";
+                txtErreur.Text = "Impossible de déterminer le type d'activité à modifier.";
                 return;
             }
 
 
 
-            Categorie categorieModifiee = new Categorie
+            TypeActivite typeActiviteModifie = new TypeActivite
             {
-                IdCategorie = CategorieId,
-                NomCategorie = txtNom.Text.Trim()
+                IdTypeActivite = TypeActiviteId,
+                NomType = txtNom.Text.Trim()
             };
 
-            bool succes = CategorieSingleton.Instance.ModifierCategorie(categorieModifiee);
+            bool succes = CategorieSingleton.Instance.ModifierTypeActivite(typeActiviteModifie);
             if (succes)
             {
                 Frame.Navigate(typeof(AffichageCategorie));
             }
             else
             {
-                txtErreur.Text = "Erreur lors de la modification de la catégorie.";
+                txtErreur.Text = "Erreur lors de la modification du type d'activité.";
             }
         }
     }

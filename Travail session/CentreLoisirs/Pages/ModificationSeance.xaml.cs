@@ -28,6 +28,7 @@ namespace CentreLoisirs.Pages
         private Seance seanceAModifier;
         public ModificationSeance()
         {
+            
             InitializeComponent();
         }
         // CHARGER LA SEANCE RECUE EN PARAMETRE

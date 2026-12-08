@@ -32,13 +32,13 @@ namespace CentreLoisirs.Pages
         {
             InitializeComponent();
 
-            cmbCategorie.ItemsSource =
-                ActiviteSingleton.Instance.GetCategories();
+            cmbTypeActivite.ItemsSource =
+                ActiviteSingleton.Instance.GetTypeActivites();
 
-            if (cmbCategorie.Items.Count == 0)
+            if (cmbTypeActivite.Items.Count == 0)
             {
                 txtMessage.Text =
-                    "Aucune catégorie trouvée. Vérifiez la connexion à la base de données.";
+                    "Aucun type d'activité trouvé. Vérifiez la connexion à la base de données.";
             }
         }
 
@@ -56,16 +56,17 @@ namespace CentreLoisirs.Pages
             if (!ValiderChamps())
                 return;
 
-            Categorie categorie = (Categorie)cmbCategorie.SelectedItem;
+            TypeActivite typeActivite = (TypeActivite)cmbTypeActivite.SelectedItem;
 
             Activite activite = new Activite
             {
+                IdAdministrateur = (int)txtIdAdmin.Value,
+                Type = typeActivite.NomType,
                 Nom = txtNom.Text.Trim(),
-                NomCategorie = categorie.NomCategorie,
-                ImageUrl = txtImage.Text.Trim(),
-                Cout = decimal.Parse(txtCout.Text.Trim(), CultureInfo.CurrentCulture),
-                Prix = decimal.Parse(txtPrix.Text.Trim(), CultureInfo.CurrentCulture),
-                IdCategorie = categorie.IdCategorie
+                CoutOrganisation = decimal.Parse(txtCout.Text.Trim(), CultureInfo.CurrentCulture),
+                PrixVente = decimal.Parse(txtPrix.Text.Trim(), CultureInfo.CurrentCulture),
+                urlImage = txtUrlImage.Text.Trim(),
+                IdTypeActivite = typeActivite.IdTypeActivite
             };
 
             if (ActiviteSingleton.Instance.AjouterActivite(activite))
@@ -84,7 +85,8 @@ namespace CentreLoisirs.Pages
             else
             {
                 txtMessage.Text =
-                    "Impossible d'ajouter l'activité. Vérifiez la base de données.";
+                    "Impossible d'ajouter l'activité : "
+                    + ActiviteSingleton.Instance.MessageErreur;
             }
         }
 
@@ -92,6 +94,17 @@ namespace CentreLoisirs.Pages
         {
             bool ok = true;
 
+            if (double.IsNaN(txtIdAdmin.Value) ||
+                txtIdAdmin.Value < 1 ||
+                txtIdAdmin.Value % 1 != 0)
+            {
+                errIdAdmin.Text = "Entrez un identifiant valide.";
+                ok = false;
+            }
+            else
+            {
+                errIdAdmin.Text = "";
+            }
 
             if (string.IsNullOrWhiteSpace(txtNom.Text))
             { errNom.Text = "Requis"; ok = false; }
@@ -107,24 +120,26 @@ namespace CentreLoisirs.Pages
 
             string regexImage = @"^https?://[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(:\d+)?(/.*)?$";
 
-            if (!string.IsNullOrWhiteSpace(txtImage.Text) &&
+            if (!string.IsNullOrWhiteSpace(txtUrlImage.Text) &&
                 !System.Text.RegularExpressions.Regex.IsMatch(
-                    txtImage.Text.Trim(), regexImage))
+                    txtUrlImage.Text.Trim(), regexImage))
             {
-                errImage.Text = "Veuillez entrer une URL valide.";
+                errUrlImage.Text = "Veuillez entrer une URL valide.";
                 ok = false;
             }
             else
             {
-                errImage.Text = "";
+                errUrlImage.Text = "";
             }
 
 
-            if (cmbCategorie.SelectedItem == null)
-            { errCategorie.Text = "Requis"; ok = false; }
-            else errCategorie.Text = "";
+            if (cmbTypeActivite.SelectedItem == null)
+            { errTypeActivite.Text = "Requis"; ok = false; }
+            else errTypeActivite.Text = "";
 
             return ok;
         }
+
+        
     }
 }

@@ -1,14 +1,19 @@
+
 namespace CentreLoisirs.Models
 {
     public class Activite
     {
         public int IdActivite { get; set; }
-        public string Nom { get; set; }
-        public string NomCategorie { get; set; }
-        public string ImageUrl { get; set; }
-        public decimal Cout { get; set; }
-        public decimal Prix { get; set; }
-        public int IdCategorie { get; set; }
-        public double MoyenneNotes { get; set; }
+        public int IdAdministrateur { get; set; }
+        public int IdTypeActivite { get; set; }
+
+        public string Nom { get; set; } = string.Empty;
+        public string Type { get; set; } = string.Empty;
+        public string urlImage { get; set; } = string.Empty;
+
+        public decimal CoutOrganisation { get; set; }
+        public decimal PrixVente { get; set; }
+
+        public double NoteMoyenne { get; set; }
     }
 }

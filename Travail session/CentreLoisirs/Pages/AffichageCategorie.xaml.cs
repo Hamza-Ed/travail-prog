@@ -25,62 +25,62 @@ namespace CentreLoisirs.Pages;
 /// </summary>
 public sealed partial class AffichageCategorie : Page
 {
-    private List<Categorie> categories = new List<Categorie>();
+    private List<TypeActivite> typesActivite = new List<TypeActivite>();
     public AffichageCategorie()
     {
         InitializeComponent();
 
-        ChargerCategories();
+        ChargerTypesActivite();
     }
 
-    // AFFICHER LES CATEGORIES
-    private void ChargerCategories()
+    // AFFICHER LES TYPES D'ACTIVITE
+    private void ChargerTypesActivite()
     {
         try
         {
-            categories = CategorieSingleton.Instance.GetCategories();
+            typesActivite = CategorieSingleton.Instance.GetTypeActivites();
 
-            AfficherListe(categories);
+            AfficherListe(typesActivite);
 
             MessageStatut.Text =
-                categories.Count + " catégorie(s) trouvée(s).";
+                typesActivite.Count + " type(s) d'activité trouvé(s).";
         }
         catch (Exception ex)
         {
             MessageStatut.Text =
-                "Erreur lors du chargement des catégories.";
+                "Erreur lors du chargement des types d'activité.";
 
             System.Diagnostics.Debug.WriteLine(ex.Message);
         }
     }
 
     // AFFICHER LA LISTE
-    private void AfficherListe(List<Categorie> liste)
+    private void AfficherListe(List<TypeActivite> liste)
     {
-        ListeCategories.ItemsSource = null;
-        ListeCategories.ItemsSource = liste;
+        ListeTypeActivites.ItemsSource = null;
+        ListeTypeActivites.ItemsSource = liste;
     }
 
-    // RECHERCHER UNE CATEGORIE
-    private void RechercheCategorie_TextChanged(
+    // RECHERCHER UN TYPE D'ACTIVITE
+    private void RechercheTypeActivite_TextChanged(
         object sender,
         TextChangedEventArgs e)
     {
         string recherche =
-            RechercheCategorie.Text.Trim().ToLower();
+            RechercheTypeActivite.Text.Trim().ToLower();
 
         if (string.IsNullOrWhiteSpace(recherche))
         {
-            AfficherListe(categories);
+            AfficherListe(typesActivite);
             MessageStatut.Text =
-                categories.Count + " catégorie(s) trouvée(s).";
+                typesActivite.Count + " type(s) d'activité trouvé(s).";
             return;
         }
 
-        List<Categorie> resultat = categories
+        List<TypeActivite> resultat = typesActivite
             .Where(c =>
-                !string.IsNullOrEmpty(c.NomCategorie) &&
-                c.NomCategorie.IndexOf(
+                !string.IsNullOrEmpty(c.NomType) &&
+                c.NomType.IndexOf(
                     recherche,
                     StringComparison.CurrentCultureIgnoreCase) >= 0)
             .ToList();
@@ -96,52 +96,52 @@ public sealed partial class AffichageCategorie : Page
         object sender,
         RoutedEventArgs e)
     {
-        RechercheCategorie.Text = "";
-        ChargerCategories();
+        RechercheTypeActivite.Text = "";
+        ChargerTypesActivite();
     }
 
-    // AJOUTER UNE CATEGORIE
-    private void AjouterCategorie_Click(
+    // AJOUTER UN TYPE D'ACTIVITE
+    private void AjouterTypeActivite_Click(
         object sender,
         RoutedEventArgs e)
     {
         Frame.Navigate(typeof(AjoutCategorie));
     }
 
-    private void ListeCategories_ItemClick  (object sender, ItemClickEventArgs e)
+    private void ListeTypeActivites_ItemClick(object sender, ItemClickEventArgs e)
     {
-        if (e.ClickedItem is Categorie categorie)
-            OuvrirModification(categorie);
+        if (e.ClickedItem is TypeActivite typeActivite)
+            OuvrirModification(typeActivite);
     }
 
 
 
-    // MODIFIER UNE CATEGORIE
+    // MODIFIER UN TYPE D'ACTIVITE
     private void Modifier_Click(object sender, RoutedEventArgs e)
     {
         if (sender is Button bouton &&
-            bouton.DataContext is Categorie categorie)
+            bouton.DataContext is TypeActivite typeActivite)
         {
-            OuvrirModification(categorie);
+            OuvrirModification(typeActivite);
         }
     }
 
-    private void OuvrirModification(Categorie categorie)
+    private void OuvrirModification(TypeActivite typeActivite)
     {
-        Frame.Navigate(typeof(ModificationCategorie), categorie.IdCategorie);
+        Frame.Navigate(typeof(ModificationCategorie), typeActivite.IdTypeActivite);
     }
 
-    // SUPPRIMER UNE CATEGORIE
+    // SUPPRIMER UN TYPE D'ACTIVITE
     private async void Supprimer_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is Button bouton && bouton.DataContext is Categorie categorie)
+        if (sender is Button bouton && bouton.DataContext is TypeActivite typeActivite)
         {
             ContentDialog confirmation = new ContentDialog
             {
-                Title = "Supprimer une catégorie",
+                Title = "Supprimer un type d'activité",
 
-                Content = "Voulez-vous vraiment supprimer la catégorie : "
-                          + categorie.NomCategorie + " ?",
+                Content = "Voulez-vous vraiment supprimer le type d'activité : "
+                          + typeActivite.NomType + " ?",
 
                 PrimaryButtonText = "Supprimer",
 
@@ -158,20 +158,20 @@ public sealed partial class AffichageCategorie : Page
             if (resultat == ContentDialogResult.Primary)
             {
                 bool succes =
-                    CategorieSingleton.Instance.SupprimerCategorie(
-                        categorie.IdCategorie);
+                    CategorieSingleton.Instance.SupprimerTypeActivite(
+                        typeActivite.IdTypeActivite);
 
                 if (succes)
                 {
                     MessageStatut.Text =
-                        "Catégorie supprimée avec succès.";
+                        "Type d'activité supprimé avec succès.";
 
-                    ChargerCategories();
+                    ChargerTypesActivite();
                 }
                 else
                 {
                     MessageStatut.Text =
-                        "Impossible de supprimer cette catégorie. "
+                        "Impossible de supprimer ce type d'activité. "
                         + "Vérifiez si des séances y sont associées.";
                 }
             }

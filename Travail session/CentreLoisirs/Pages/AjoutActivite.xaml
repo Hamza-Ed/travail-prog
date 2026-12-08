@@ -27,6 +27,18 @@
                     <TextBlock Text="Veuillez remplir les informations de l'activité."
                                Foreground="Gray"
                                Margin="0,0,0,25"/>
+                    
+                    <!--idAdministrateur-->
+                    <TextBlock Text="ID de l'administrateur"
+                               FontWeight="SemiBold"/>
+                    <NumberBox x:Name="txtIdAdmin"
+                             Height="38"
+                             Padding="8"
+                             Margin="0,5,0,0"/>
+                    
+                    <TextBlock x:Name="errIdAdmin"
+                               Foreground="Red"
+                               FontSize="12"/>
 
                     <!-- NOM -->
                     <TextBlock Text="Nom de l'activité"
@@ -40,22 +52,37 @@
                     <TextBlock x:Name="errNom"
                                Foreground="Red"
                                FontSize="12"/>
+                    
+                    <!--Type-->
+                    <TextBlock Text="Type d'activité"
+                               FontWeight="SemiBold"
+                               Margin="0,12,0,0"/>
 
-                    <!-- IMAGE -->
+                    <ComboBox x:Name="cmbTypeActivite"
+                              Height="38"
+                              Padding="8"
+                              Margin="0,5,0,0"
+                               DisplayMemberPath="NomType"/>
+
+                    <TextBlock x:Name="errTypeActivite"
+                               Foreground="Red"
+                               FontSize="12"/>
+
+                    <!-- URLIMAGE -->
                     <TextBlock Text="URL de l'image"
                                FontWeight="SemiBold"
                                Margin="0,12,0,0"/>
 
-                    <TextBox x:Name="txtImage"
+                    <TextBox x:Name="txtUrlImage"
                              Height="38"
                              Padding="8"
                              Margin="0,5,0,0"/>
 
-                    <TextBlock x:Name="errImage"
+                    <TextBlock x:Name="errUrlImage"
                                Foreground="Red"
                                FontSize="12"/>
 
-                    <!-- COUT -->
+                    <!-- CoutOrganisation-->
                     <TextBlock Text="Coût par participant ($)"
                                FontWeight="SemiBold"
                                Margin="0,12,0,0"/>
@@ -69,7 +96,7 @@
                                Foreground="Red"
                                FontSize="12"/>
 
-                    <!-- PRIX -->
+                    <!-- PRIXVENTE -->
                     <TextBlock Text="Prix par participant ($)"
                                FontWeight="SemiBold"
                                Margin="0,12,0,0"/>
@@ -80,21 +107,6 @@
                              Margin="0,5,0,0"/>
 
                     <TextBlock x:Name="errPrix"
-                               Foreground="Red"
-                               FontSize="12"/>
-
-                    <!-- CATEGORIE -->
-                    <TextBlock Text="Catégorie"
-                               FontWeight="SemiBold"
-                               Margin="0,12,0,0"/>
-
-                    <ComboBox x:Name="cmbCategorie"
-                              Height="38"
-                              Padding="8"
-                              Margin="0,5,0,0"
-                              DisplayMemberPath="NomCategorie"/>
-
-                    <TextBlock x:Name="errCategorie"
                                Foreground="Red"
                                FontSize="12"/>
 
@@ -123,6 +135,7 @@
                                 FontWeight="Bold"
                                 Click="Ajouter_Click"/>
 
+                        
                     </StackPanel>
 
                 </StackPanel>

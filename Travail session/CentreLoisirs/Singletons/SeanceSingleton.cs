@@ -71,7 +71,6 @@ namespace CentreLoisirs.Singletons
                         DateHeureFin = r.GetDateTime("dateHeureFin"),
                         NbPlacesMax = r.GetInt32("nbPlacesMax"),
                         NbPlacesOccupees = r.GetInt32("nbPlacesOccupees"),
-                        NbPlaceDisponible = r.GetInt32("nbPlaceDisponible")
                     });
                 }
             }
@@ -123,12 +122,11 @@ namespace CentreLoisirs.Singletons
                     {
                         IdSeance = r.GetInt32("idSeance"),
                         IdActivite = r.GetInt32("idActivite"),
-                        NomActivite = r.GetString("nom"),
+                        
                         DateHeureDebut = r.GetDateTime("dateHeureDebut"),
                         DateHeureFin = r.GetDateTime("dateHeureFin"),
                         NbPlacesMax = r.GetInt32("nbPlacesMax"),
                         NbPlacesOccupees = r.GetInt32("nbPlacesOccupees"),
-                        NbPlaceDisponible = r.GetInt32("nbPlaceDisponible")
                     };
                 }
             }
@@ -200,7 +198,8 @@ namespace CentreLoisirs.Singletons
                     adherents.Add(new Adherent
                     {
                         NumeroIdentification = r.GetString("numeroIdentification"),
-                        NomComplet = r.GetString("prenom") + " " + r.GetString("nom")
+                        Prenom = r.GetString("prenom"),
+                        Nom = r.GetString("nom")
                     });
                 }
             }

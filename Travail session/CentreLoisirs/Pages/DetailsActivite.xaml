@@ -62,7 +62,7 @@
                             Foreground="Gray"/>
 
                         <TextBlock
-                            x:Name="txtCategorie"
+                            x:Name="txtTypeActivite"
                             FontSize="16"/>
 
                         <TextBlock
@@ -70,7 +70,7 @@
                             Foreground="Gray"/>
 
                         <TextBlock
-                            x:Name="txtImageUrl"
+                            x:Name="txturlImage"
                             TextWrapping="Wrap"/>
 
                         <Rectangle

@@ -13,7 +13,9 @@ namespace CentreLoisirs.Singletons
     {
         private static ActiviteSingleton instance;
 
-        private readonly string connectionString = "Server=cours.cegep3r.info;Database=a2026_420345ri_gr2_2363826-hamza-ed-daoudy;Uid=2363826;Pwd=2363826;";
+        private readonly string connectionString = "server=cours.cegep3r.info;uid=2376097;password=2376097;database=a2026_420335-345ri_eq7";
+
+        public string MessageErreur { get; private set; } = string.Empty;
 
         //private readonly string connectionString = "server=cours.cegep3r.info;uid=2376097;password=2376097;database=a2026_420335-345ri_eq7";
 
@@ -35,6 +37,7 @@ namespace CentreLoisirs.Singletons
         public List<Activite> GetActivites()
         {
             List<Activite> activites = new List<Activite>();
+            MessageErreur = string.Empty;
 
             try
             {
@@ -46,29 +49,18 @@ namespace CentreLoisirs.Singletons
                 commande.Connection = con;
                 commande.CommandText = @"
                     SELECT
-                        a.id_activite,
+                        a.idActivite,
+                        a.idAdministrateur,
                         a.nom,
-                        COALESCE(c.nom_categorie, '') AS nom_categorie,
-                        a.image_url,
-                        a.cout,
-                        a.prix,
-                        a.id_categorie,
-                        COALESCE(AVG(p.note), 0) AS moyenne_notes
-                    FROM activite a
-                    LEFT JOIN categorie c
-                        ON a.id_categorie = c.id_categorie
-                    LEFT JOIN seance s
-                        ON a.id_activite = s.id_activite
-                    LEFT JOIN participation p
-                        ON s.id_seance = p.id_seance
-                    GROUP BY
-                        a.id_activite,
-                        a.nom,
-                        c.nom_categorie,
-                        a.image_url,
-                        a.cout,
-                        a.prix,
-                        a.id_categorie";
+                        COALESCE(t.nomType, '') AS nomType,
+                        COALESCE(a.urlImage, '') AS urlImage,
+                        COALESCE(a.coutOrganisation, 0) AS coutOrganisation,
+                        COALESCE(a.prixVente, 0) AS prixVente,
+                        a.idTypeActivite,
+                        0 AS moyenne_notes
+                    FROM Activite a
+                    LEFT JOIN TypeActivite t
+                        ON a.idTypeActivite = t.idTypeActivite";
 
                 con.Open();
 
@@ -78,14 +70,15 @@ namespace CentreLoisirs.Singletons
                 {
                     Activite activite = new Activite
                     {
-                        IdActivite = r.GetInt32("id_activite"),
+                        IdActivite = r.GetInt32("idActivite"),
+                        IdAdministrateur = r.GetInt32("idAdministrateur"),
                         Nom = r.GetString("nom"),
-                        NomCategorie = r.GetString("nom_categorie"),
-                        ImageUrl = r.GetString("image_url"),
-                        Cout = r.GetDecimal("cout"),
-                        Prix = r.GetDecimal("prix"),
-                        IdCategorie = r.GetInt32("id_categorie"),
-                        MoyenneNotes = r.GetDouble("moyenne_notes")
+                        Type = r.GetString("nomType"),
+                        urlImage = r.GetString("urlImage"),
+                        CoutOrganisation = r.GetDecimal("coutOrganisation"),
+                        PrixVente = r.GetDecimal("prixVente"),
+                        IdTypeActivite = r.GetInt32("idTypeActivite"),
+                        NoteMoyenne = r.GetDouble("moyenne_notes")
                     };
 
                     activites.Add(activite);
@@ -93,6 +86,7 @@ namespace CentreLoisirs.Singletons
             }
             catch (MySqlException ex)
             {
+                MessageErreur = ex.Message;
                 System.Diagnostics.Debug.WriteLine(ex.Message);
             }
 
@@ -115,30 +109,18 @@ namespace CentreLoisirs.Singletons
 
                 commande.CommandText = @"
                     SELECT
-                        a.id_activite,
+                        a.idActivite,
                         a.nom,
-                        COALESCE(c.nom_categorie, '') AS nom_categorie,
-                        a.image_url,
-                        a.cout,
-                        a.prix,
-                        a.id_categorie,
-                        COALESCE(AVG(p.note), 0) AS moyenne_notes
-                    FROM activite a
-                    LEFT JOIN categorie c
-                        ON a.id_categorie = c.id_categorie
-                    LEFT JOIN seance s
-                        ON a.id_activite = s.id_activite
-                    LEFT JOIN participation p
-                        ON s.id_seance = p.id_seance
-                    WHERE a.id_activite = @id
-                    GROUP BY
-                        a.id_activite,
-                        a.nom,
-                        c.nom_categorie,
-                        a.image_url,
-                        a.cout,
-                        a.prix,
-                        a.id_categorie";
+                        COALESCE(t.nomType, '') AS nomType,
+                        COALESCE(a.urlImage, '') AS urlImage,
+                        COALESCE(a.coutOrganisation, 0) AS coutOrganisation,
+                        COALESCE(a.prixVente, 0) AS prixVente,
+                        a.idTypeActivite,
+                        0 AS moyenne_notes
+                    FROM Activite a
+                    LEFT JOIN TypeActivite t
+                        ON a.idTypeActivite = t.idTypeActivite
+                    WHERE a.idActivite = @id";
 
                 commande.Parameters.AddWithValue("@id", id);
 
@@ -150,14 +132,15 @@ namespace CentreLoisirs.Singletons
                 {
                     activite = new Activite
                     {
-                        IdActivite = r.GetInt32("id_activite"),
+                        IdActivite = r.GetInt32("idActivite"),
+                        IdAdministrateur = r.GetInt32("idAdministrateur"),
                         Nom = r.GetString("nom"),
-                        NomCategorie = r.GetString("nom_categorie"),
-                        ImageUrl = r.GetString("image_url"),
-                        Cout = r.GetDecimal("cout"),
-                        Prix = r.GetDecimal("prix"),
-                        IdCategorie = r.GetInt32("id_categorie"),
-                        MoyenneNotes = r.GetDouble("moyenne_notes")
+                        Type = r.GetString("nomType"),
+                        urlImage = r.GetString("urlImage"),
+                        CoutOrganisation = r.GetDecimal("coutOrganisation"),
+                        PrixVente = r.GetDecimal("prixVente"),
+                        IdTypeActivite = r.GetInt32("idTypeActivite"),
+                        NoteMoyenne = r.GetDouble("moyenne_notes")
                     };
                 }
             }
@@ -169,10 +152,10 @@ namespace CentreLoisirs.Singletons
             return activite;
         }
 
-        // AFFICHER LES CATEGORIES
-        public List<Categorie> GetCategories()
+        // AFFICHER LES TYPES D'ACTIVITE
+        public List<TypeActivite> GetTypeActivites()
         {
-            List<Categorie> categories = new List<Categorie>();
+            List<TypeActivite> typesActivite = new List<TypeActivite>();
 
             try
             {
@@ -181,7 +164,7 @@ namespace CentreLoisirs.Singletons
 
                 using MySqlCommand commande =
                     new MySqlCommand(
-                        "SELECT id_categorie, nom_categorie FROM categorie",
+                        "SELECT idTypeActivite, nomType FROM TypeActivite",
                         con);
 
                 con.Open();
@@ -190,10 +173,10 @@ namespace CentreLoisirs.Singletons
 
                 while (r.Read())
                 {
-                    categories.Add(new Categorie
+                    typesActivite.Add(new TypeActivite
                     {
-                        IdCategorie = r.GetInt32("id_categorie"),
-                        NomCategorie = r.GetString("nom_categorie")
+                        IdTypeActivite = r.GetInt32("idTypeActivite"),
+                        NomType = r.GetString("nomType")
                     });
                 }
             }
@@ -202,12 +185,14 @@ namespace CentreLoisirs.Singletons
                 System.Diagnostics.Debug.WriteLine(ex.Message);
             }
 
-            return categories;
+            return typesActivite;
         }
 
         // AJOUTER UNE ACTIVITE
         public bool AjouterActivite(Activite activite)
         {
+            MessageErreur = string.Empty;
+
             try
             {
                 using MySqlConnection con =
@@ -218,17 +203,17 @@ namespace CentreLoisirs.Singletons
                 commande.Connection = con;
 
                 commande.CommandText = @"
-                    INSERT INTO activite
-                    (nom, type, image_url, cout, prix, id_categorie)
+                    INSERT INTO Activite
+                    (idAdministrateur, nom, urlImage, coutOrganisation, prixVente, idTypeActivite)
                     VALUES
-                    (@nom, @type, @image, @cout, @prix, @categorie)";
+                    (@administrateur, @nom, @image, @cout, @prix, @typeActivite)";
 
+                commande.Parameters.AddWithValue("@administrateur", activite.IdAdministrateur);
                 commande.Parameters.AddWithValue("@nom", activite.Nom);
-                commande.Parameters.AddWithValue("@type", activite.NomCategorie);
-                commande.Parameters.AddWithValue("@image", activite.ImageUrl);
-                commande.Parameters.AddWithValue("@cout", activite.Cout);
-                commande.Parameters.AddWithValue("@prix", activite.Prix);
-                commande.Parameters.AddWithValue("@categorie", activite.IdCategorie);
+                commande.Parameters.AddWithValue("@image", activite.urlImage);
+                commande.Parameters.AddWithValue("@cout", activite.CoutOrganisation);
+                commande.Parameters.AddWithValue("@prix", activite.PrixVente);
+                commande.Parameters.AddWithValue("@typeActivite", activite.IdTypeActivite);
 
                 con.Open();
 
@@ -238,6 +223,7 @@ namespace CentreLoisirs.Singletons
             }
             catch (MySqlException ex)
             {
+                MessageErreur = ex.Message;
                 System.Diagnostics.Debug.WriteLine(ex.Message);
                 return false;
             }
@@ -256,22 +242,20 @@ namespace CentreLoisirs.Singletons
                 commande.Connection = con;
 
                 commande.CommandText = @"
-                    UPDATE activite
+                    UPDATE Activite
                     SET
                         nom = @nom,
-                        type = @type,
-                        image_url = @image,
-                        cout = @cout,
-                        prix = @prix,
-                        id_categorie = @categorie
-                    WHERE id_activite = @id";
+                        urlImage = @image,
+                        coutOrganisation = @cout,
+                        prixVente = @prix,
+                        idTypeActivite = @typeActivite
+                    WHERE idActivite = @id";
 
                 commande.Parameters.AddWithValue("@nom", activite.Nom);
-                commande.Parameters.AddWithValue("@type", activite.NomCategorie);
-                commande.Parameters.AddWithValue("@image", activite.ImageUrl);
-                commande.Parameters.AddWithValue("@cout", activite.Cout);
-                commande.Parameters.AddWithValue("@prix", activite.Prix);
-                commande.Parameters.AddWithValue("@categorie", activite.IdCategorie);
+                commande.Parameters.AddWithValue("@image", activite.urlImage);
+                commande.Parameters.AddWithValue("@cout", activite.CoutOrganisation);
+                commande.Parameters.AddWithValue("@prix", activite.PrixVente);
+                commande.Parameters.AddWithValue("@typeActivite", activite.IdTypeActivite);
                 commande.Parameters.AddWithValue("@id", activite.IdActivite);
 
                 con.Open();
@@ -300,7 +284,7 @@ namespace CentreLoisirs.Singletons
                 commande.Connection = con;
 
                 commande.CommandText =
-                    "DELETE FROM activite WHERE id_activite = @id";
+                    "DELETE FROM Activite WHERE idActivite = @id";
 
                 commande.Parameters.AddWithValue("@id", id);
 
@@ -333,16 +317,16 @@ namespace CentreLoisirs.Singletons
 
                 commande.CommandText = @"
                     SELECT
-                        a.id_activite,
+                        a.idActivite,
                         a.nom,
-                        COALESCE(c.nom_categorie, '') AS nom_categorie,
-                        a.image_url,
-                        a.cout,
-                        a.prix,
-                        a.id_categorie
-                    FROM activite a
-                    LEFT JOIN categorie c
-                        ON a.id_categorie = c.id_categorie
+                        COALESCE(t.nomType, '') AS nomType,
+                        a.urlImage,
+                        a.coutOrganisation,
+                        a.prixVente,
+                        a.idTypeActivite
+                    FROM Activite a
+                    LEFT JOIN TypeActivite t
+                        ON a.idTypeActivite = t.idTypeActivite
                     WHERE a.nom LIKE @nom";
 
                 commande.Parameters.AddWithValue("@nom", "%" + nom + "%");
@@ -355,13 +339,13 @@ namespace CentreLoisirs.Singletons
                 {
                     activites.Add(new Activite
                     {
-                        IdActivite = r.GetInt32("id_activite"),
+                        IdActivite = r.GetInt32("idActivite"),
                         Nom = r.GetString("nom"),
-                        NomCategorie = r.GetString("nom_categorie"),
-                        ImageUrl = r.GetString("image_url"),
-                        Cout = r.GetDecimal("cout"),
-                        Prix = r.GetDecimal("prix"),
-                        IdCategorie = r.GetInt32("id_categorie")
+                        Type = r.GetString("nomType"),
+                        urlImage = r.GetString("urlImage"),
+                        CoutOrganisation = r.GetDecimal("coutOrganisation"),
+                        PrixVente = r.GetDecimal("prixVente"),
+                        IdTypeActivite = r.GetInt32("idTypeActivite")
                     });
                 }
             }

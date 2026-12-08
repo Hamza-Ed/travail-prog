@@ -44,8 +44,10 @@ namespace CentreLoisirs.Pages
 
                 AfficherListe(activites);
 
-                MessageStatut.Text =
-                    activites.Count + " activité(s) trouvée(s).";
+                MessageStatut.Text = string.IsNullOrWhiteSpace(
+                    ActiviteSingleton.Instance.MessageErreur)
+                    ? activites.Count + " activité(s) trouvée(s)."
+                    : "Erreur SQL : " + ActiviteSingleton.Instance.MessageErreur;
             }
             catch (Exception ex)
             {
@@ -80,7 +82,7 @@ namespace CentreLoisirs.Pages
             List<Activite> resultat = activites
                 .Where(a =>
                     a.Nom.ToLower().Contains(recherche) ||
-                    a.NomCategorie.ToLower().Contains(recherche))
+                    a.Type.ToLower().Contains(recherche))
                 .ToList();
 
             AfficherListe(resultat);

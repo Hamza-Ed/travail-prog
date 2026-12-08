@@ -41,17 +41,17 @@ namespace CentreLoisirs.Pages
             if (!ValiderChamps())
                 return;
 
-            Categorie categorie = new Categorie
+            TypeActivite typeActivite = new TypeActivite
             {
-                NomCategorie = txtNom.Text.Trim(),
+                NomType = txtNom.Text.Trim(),
             };
 
-            if (CategorieSingleton.Instance.AjouterCategorie(categorie))
+            if (CategorieSingleton.Instance.AjouterTypeActivite(typeActivite))
             {
                 ContentDialog succes = new ContentDialog
                 {
                     Title = "Succès",
-                    Content = "La catégorie a été ajoutée avec succès.",
+                    Content = "Le type d'activité a été ajouté avec succès.",
                     CloseButtonText = "OK",
                     XamlRoot = this.XamlRoot
                 };
@@ -63,7 +63,7 @@ namespace CentreLoisirs.Pages
             else
             {
                 txtMessage.Text =
-                    "Impossible d'ajouter la catégorie. "
+                    "Impossible d'ajouter le type d'activité. "
                     + "Vérifiez si ce nom existe déjà.";
             }
         }

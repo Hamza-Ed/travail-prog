@@ -18,13 +18,13 @@
             <!-- TITRE -->
             <StackPanel Spacing="5">
                 <TextBlock
-                    Text="Modifier une catégorie"
+                    Text="Modifier un type d'activité"
                     FontSize="30"
                     FontWeight="Bold"
                     HorizontalAlignment="Center"/>
 
                 <TextBlock
-                    Text="Modifiez les informations de cette catégorie."
+                    Text="Modifiez les informations de ce type d'activité."
                     Foreground="Gray"
                     FontSize="14"
                     TextWrapping="Wrap"
@@ -42,13 +42,13 @@
                     <!-- NOM -->
                     <StackPanel Spacing="5">
                         <TextBlock
-                            Text="Nom de la catégorie"
+                            Text="Nom du type d'activité"
                             FontWeight="SemiBold"
                             FontSize="15"/>
 
                         <TextBox
                             x:Name="txtNom"
-                            PlaceholderText="Entrez le nom de la catégorie"/>
+                            PlaceholderText="Entrez le nom du type d'activité"/>
                     </StackPanel>
 
                     <!-- MESSAGE D'ERREUR -->

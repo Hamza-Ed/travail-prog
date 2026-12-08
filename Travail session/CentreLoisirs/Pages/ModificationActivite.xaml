@@ -25,7 +25,7 @@
             <TextBox x:Name="txtNom" PlaceholderText="Nom de l'activité"/>
 
             <TextBlock Text="URL de l'image"/>
-            <TextBox x:Name="txtImageUrl" PlaceholderText="https://..."/>
+            <TextBox x:Name="txturlImage" PlaceholderText="https://..."/>
 
             <TextBlock Text="Coût par participant"/>
             <NumberBox x:Name="numCout"
@@ -37,11 +37,11 @@
                        Minimum="0"
                        SpinButtonPlacementMode="Compact"/>
 
-            <TextBlock Text="Catégorie"/>
-            <ComboBox x:Name="cmbCategorie"
-                      PlaceholderText="Choisir une catégorie"
-                      DisplayMemberPath="NomCategorie"
-                      SelectedValuePath="IdCategorie"
+            <TextBlock Text="Type d'activité"/>
+            <ComboBox x:Name="cmbTypeActivite"
+                      PlaceholderText="Choisir un type d'activité"
+                      DisplayMemberPath="NomType"
+                      SelectedValuePath="IdTypeActivite"
                       HorizontalAlignment="Stretch"/>
 
             <TextBlock x:Name="txtErreur"

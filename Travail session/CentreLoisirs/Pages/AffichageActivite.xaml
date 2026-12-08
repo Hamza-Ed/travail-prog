@@ -146,7 +146,7 @@
                                 </Grid.ColumnDefinitions>
 
                                 <Image
-                                    Source="{Binding ImageUrl}"
+                                    Source="{Binding urlImage}"
                                     Width="65"
                                     Height="55"
                                     Stretch="UniformToFill"/>
@@ -164,12 +164,12 @@
 
                                 <TextBlock
                                     Grid.Column="2"
-                                    Text="{Binding NomCategorie}"
+                                    Text="{Binding Type}"
                                     VerticalAlignment="Center"/>
 
                                 <TextBlock
                                     Grid.Column="3"
-                                    Text="{Binding Prix}"
+                                    Text="{Binding PrixVente}"
                                     VerticalAlignment="Center"/>
 
                                 <TextBlock

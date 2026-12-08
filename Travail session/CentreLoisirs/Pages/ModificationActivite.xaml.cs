@@ -43,7 +43,7 @@ public sealed partial class ModificationActivite : Page
         }
 
         activiteId = id;
-        cmbCategorie.ItemsSource = ActiviteSingleton.Instance.GetCategories();
+        cmbTypeActivite.ItemsSource = ActiviteSingleton.Instance.GetTypeActivites();
 
         Activite activite = ActiviteSingleton.Instance.GetActivite(activiteId);
         if (activite == null)
@@ -53,10 +53,10 @@ public sealed partial class ModificationActivite : Page
         }
 
         txtNom.Text = activite.Nom;
-        txtImageUrl.Text = activite.ImageUrl;
-        numCout.Value = (double)activite.Cout;
-        numPrix.Value = (double)activite.Prix;
-        cmbCategorie.SelectedValue = activite.IdCategorie;
+        txturlImage.Text = activite.urlImage;
+        numCout.Value = (double)activite.CoutOrganisation;
+        numPrix.Value = (double)activite.PrixVente;
+        cmbTypeActivite.SelectedValue = activite.IdTypeActivite;
     }
 
     private void BtnAnnuler_Click(object sender, RoutedEventArgs e)
@@ -73,7 +73,7 @@ public sealed partial class ModificationActivite : Page
         }
 
         if (string.IsNullOrWhiteSpace(txtNom.Text) ||
-            cmbCategorie.SelectedItem is not Categorie categorie)
+            cmbTypeActivite.SelectedItem is not TypeActivite typeActivite)
         {
             txtErreur.Text = "Veuillez remplir tous les champs obligatoires.";
             return;
@@ -83,11 +83,11 @@ public sealed partial class ModificationActivite : Page
         {
             IdActivite = activiteId,
             Nom = txtNom.Text.Trim(),
-            NomCategorie = categorie.NomCategorie,
-            ImageUrl = txtImageUrl.Text.Trim(),
-            Cout = (decimal)numCout.Value,
-            Prix = (decimal)numPrix.Value,
-            IdCategorie = categorie.IdCategorie
+            Type = typeActivite.NomType,
+            urlImage = txturlImage.Text.Trim(),
+            CoutOrganisation = (decimal)numCout.Value,
+            PrixVente = (decimal)numPrix.Value,
+            IdTypeActivite = typeActivite.IdTypeActivite
         };
 
         bool succes = ActiviteSingleton.Instance.ModifierActivite(activiteModifiee);

@@ -62,36 +62,36 @@ public sealed partial class DetailsActivite : Page
             
             txtId.Text = "Identifiant : " + activite.IdActivite;
             txtNom.Text = activite.Nom;
-            txtCategorie.Text = string.IsNullOrWhiteSpace(activite.NomCategorie)
-                ? "Catégorie inconnue (ID : " + activite.IdCategorie + ")"
-                : "Catégorie : " + activite.NomCategorie;
+            txtTypeActivite.Text = string.IsNullOrWhiteSpace(activite.Type)
+                ? "Type d'activité inconnu (ID : " + activite.IdTypeActivite + ")"
+                : "Type d'activité : " + activite.Type;
 
-            txtCout.Text = activite.Cout.ToString("C");
-            txtPrix.Text = activite.Prix.ToString("C");
+            txtCout.Text = activite.CoutOrganisation.ToString("C");
+            txtPrix.Text = activite.PrixVente.ToString("C");
 
-            decimal benefice = activite.Prix - activite.Cout;
+            decimal benefice = activite.PrixVente - activite.CoutOrganisation;
             txtBenefice.Text = benefice.ToString("C");
 
-            txtMoyenne.Text = activite.MoyenneNotes.ToString("F2") + " / 5";
+            txtMoyenne.Text = activite.NoteMoyenne.ToString("F2") + " / 5";
 
             
-            if (string.IsNullOrWhiteSpace(activite.ImageUrl))
+            if (string.IsNullOrWhiteSpace(activite.urlImage))
             {
-                txtImageUrl.Text = "Aucune image";
+                txturlImage.Text = "Aucune image";
             }
             else
             {
-                txtImageUrl.Text = activite.ImageUrl;
+                txturlImage.Text = activite.urlImage;
             }
 
             //Charger image
             imgActivite.Source = null;
 
-            if (!string.IsNullOrWhiteSpace(activite.ImageUrl))
+            if (!string.IsNullOrWhiteSpace(activite.urlImage))
             {
                 Uri imageUri;
 
-                if (Uri.TryCreate(activite.ImageUrl, UriKind.Absolute, out imageUri))
+                if (Uri.TryCreate(activite.urlImage, UriKind.Absolute, out imageUri))
                 {
                     imgActivite.Source = new BitmapImage(imageUri);
                 }

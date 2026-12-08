@@ -10,7 +10,7 @@ namespace CentreLoisirs.Singletons
     {
         private static CategorieSingleton instance;
 
-        private readonly string connectionString = "Server=cours.cegep3r.info;Database=a2026_420345ri_gr2_2363826-hamza-ed-daoudy;Uid=2363826;Pwd=2363826;";
+        private readonly string connectionString = "server=cours.cegep3r.info;uid=2376097;password=2376097;database=a2026_420335-345ri_eq7";
 
         //private readonly string connectionString = "server=cours.cegep3r.info;uid=2376097;password=2376097;database=a2026_420335-345ri_eq7";
 
@@ -27,10 +27,10 @@ namespace CentreLoisirs.Singletons
                 return instance;
             }
         }
-        // AFFICHER LES CATEGORIES
-        public List<Categorie> GetCategories()
+        // AFFICHER LES TYPES D'ACTIVITE
+        public List<TypeActivite> GetTypeActivites()
         {
-            List<Categorie> categories = new List<Categorie>();
+            List<TypeActivite> typesActivite = new List<TypeActivite>();
 
             try
             {
@@ -39,7 +39,7 @@ namespace CentreLoisirs.Singletons
 
                 using MySqlCommand commande =
                     new MySqlCommand(
-                        "SELECT id_categorie, nom_categorie FROM categorie",
+                        "SELECT idTypeActivite, nomType FROM TypeActivite",
                         con);
 
                 con.Open();
@@ -48,10 +48,10 @@ namespace CentreLoisirs.Singletons
 
                 while (r.Read())
                 {
-                    categories.Add(new Categorie
+                    typesActivite.Add(new TypeActivite
                     {
-                        IdCategorie = r.GetInt32("id_categorie"),
-                        NomCategorie = r.GetString("nom_categorie")
+                        IdTypeActivite = r.GetInt32("idTypeActivite"),
+                        NomType = r.GetString("nomType")
                     });
                 }
             }
@@ -60,12 +60,12 @@ namespace CentreLoisirs.Singletons
                 System.Diagnostics.Debug.WriteLine(ex.Message);
             }
 
-            return categories;
+            return typesActivite;
         }
      
 
-    // AJOUTER UNE CATEGORIE
-        public bool AjouterCategorie(Categorie categorie)
+    // AJOUTER UN TYPE D'ACTIVITE
+        public bool AjouterTypeActivite(TypeActivite typeActivite)
         {
             try
             {
@@ -77,12 +77,12 @@ namespace CentreLoisirs.Singletons
                 commande.Connection = con;
 
                 commande.CommandText = @"
-                    INSERT INTO categorie
-                    (nom_categorie)
+                    INSERT INTO TypeActivite
+                    (nomType)
                     VALUES
                     (@nom)";
 
-                commande.Parameters.AddWithValue("@nom", categorie.NomCategorie);
+                commande.Parameters.AddWithValue("@nom", typeActivite.NomType);
 
                 con.Open();
 
@@ -99,8 +99,8 @@ namespace CentreLoisirs.Singletons
             }
         }
 
-        // MODIFIER UNE CATEGORIE
-        public bool ModifierCategorie(Categorie categorie)
+        // MODIFIER UN TYPE D'ACTIVITE
+        public bool ModifierTypeActivite(TypeActivite typeActivite)
         {
             try
             {
@@ -112,13 +112,13 @@ namespace CentreLoisirs.Singletons
                 commande.Connection = con;
 
                 commande.CommandText = @"
-                    UPDATE categorie
+                    UPDATE TypeActivite
                     SET
-                        nom_categorie = @nom
-                    WHERE id_categorie = @id";
+                        nomType = @nom
+                    WHERE idTypeActivite = @id";
 
-                commande.Parameters.AddWithValue("@nom", categorie.NomCategorie);
-                commande.Parameters.AddWithValue("@id", categorie.IdCategorie);
+                commande.Parameters.AddWithValue("@nom", typeActivite.NomType);
+                commande.Parameters.AddWithValue("@id", typeActivite.IdTypeActivite);
 
                 con.Open();
 
@@ -133,8 +133,8 @@ namespace CentreLoisirs.Singletons
             }
         }
 
-        // SUPPRIMER UNE CATEGORIE
-        public bool SupprimerCategorie(int id)
+        // SUPPRIMER UN TYPE D'ACTIVITE
+        public bool SupprimerTypeActivite(int id)
         {
             try
             {
@@ -146,7 +146,7 @@ namespace CentreLoisirs.Singletons
                 commande.Connection = con;
 
                 commande.CommandText =
-                    "DELETE FROM categorie WHERE id_categorie = @id";
+                    "DELETE FROM TypeActivite WHERE idTypeActivite = @id";
 
                 commande.Parameters.AddWithValue("@id", id);
 
@@ -165,10 +165,10 @@ namespace CentreLoisirs.Singletons
 
 
 
-        // RECHERCHER UNE CATEGORIE PAR SON NOM
-        public List<Categorie> RechercherCategorie(string nom)
+        // RECHERCHER UN TYPE D'ACTIVITE PAR SON NOM
+        public List<TypeActivite> RechercherTypeActivite(string nom)
         {
-            List<Categorie> categories = new List<Categorie>();
+            List<TypeActivite> typesActivite = new List<TypeActivite>();
 
             try
             {
@@ -181,11 +181,11 @@ namespace CentreLoisirs.Singletons
 
                 commande.CommandText = @"
                     SELECT
-                        id_categorie,
-                        nom_categorie,
+                        idTypeActivite,
+                        nomType
                         
-                    FROM categorie
-                    WHERE nom_categorie LIKE @nom";
+                    FROM TypeActivite
+                    WHERE nomType LIKE @nom";
 
                 commande.Parameters.AddWithValue("@nom", "%" + nom + "%");
 
@@ -195,10 +195,10 @@ namespace CentreLoisirs.Singletons
 
                 while (r.Read())
                 {
-                    categories.Add(new Categorie
+                    typesActivite.Add(new TypeActivite
                     {
-                        IdCategorie = r.GetInt32("id_categorie"),
-                        NomCategorie = r.GetString("nom_categorie")
+                        IdTypeActivite = r.GetInt32("idTypeActivite"),
+                        NomType = r.GetString("nomType")
                     });
                 }
             }
@@ -207,7 +207,7 @@ namespace CentreLoisirs.Singletons
                 System.Diagnostics.Debug.WriteLine(ex.Message);
             }
 
-            return categories;
+            return typesActivite;
         }
     }
 }
