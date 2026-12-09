@@ -37,7 +37,7 @@
 
             <Button
                 Content="+ Ajouter une activité"
-                    Visibility="{Binding Converter={StaticResource AdministrateurVisibilityConverter}}"
+                Visibility="{x:Bind VisibiliteAdministrateur, Mode=OneWay}"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Center"
                 Click="AjouterActivite_Click"/>
@@ -59,7 +59,7 @@
 
             <Button
                 Content="Actualiser"
-                Visibility="{Binding Converter={StaticResource AdministrateurVisibilityConverter}}"
+                Visibility="{x:Bind VisibiliteAdministrateur, Mode=OneWay}"
                 Click="Actualiser_Click"/>
 
         </StackPanel>

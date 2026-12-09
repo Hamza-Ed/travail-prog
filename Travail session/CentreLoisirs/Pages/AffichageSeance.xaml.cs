@@ -25,6 +25,11 @@ namespace CentreLoisirs.Pages
     /// </summary>
     public sealed partial class AffichageSeance : Page
     {
+        public Visibility VisibiliteAdministrateur =>
+            SessionSingleton.EstAdministrateur
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+
         private List<Seance> seances = new List<Seance>();
         public AffichageSeance()
         {
