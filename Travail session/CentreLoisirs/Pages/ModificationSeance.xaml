@@ -3,10 +3,14 @@
     x:Class="CentreLoisirs.Pages.ModificationSeance"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="using:CentreLoisirs.Converters"
     xmlns:local="using:CentreLoisirs.Pages"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
+    <Page.Resources>
+        <converters:AdministrateurVisibilityConverter x:Key="AdministrateurVisibilityConverter" />
+    </Page.Resources>
 
     <ScrollViewer>
         <StackPanel Padding="24" Spacing="12" MaxWidth="600" HorizontalAlignment="Left">
@@ -42,7 +46,7 @@
             <TextBlock x:Name="MessageStatut" Foreground="Red"/>
 
             <StackPanel Orientation="Horizontal" Spacing="8">
-                <Button Content="Enregistrer" Style="{StaticResource AccentButtonStyle}"
+                <Button Content="Enregistrer" Visibility="{Binding Converter={StaticResource AdministrateurVisibilityConverter}}" Style="{StaticResource AccentButtonStyle}"
                     Click="Enregistrer_Click"/>
                 <Button Content="Annuler" Click="Annuler_Click"/>
             </StackPanel>

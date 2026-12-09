@@ -50,9 +50,14 @@
                         <FontIcon Glyph="&#xE8FA;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="Je suis administrateur" Tag="Login">
+                <NavigationViewItem x:Name="ConnexionAdministrateurItem" Content="Je suis administrateur" Tag="Login">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE77B;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Name="DeconnexionAdministrateurItem" Content="Se déconnecter" Tag="Logout" Visibility="Collapsed">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE8AC;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
                 <NavigationViewItem Content="Catégories" Tag="about">

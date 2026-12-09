@@ -1,4 +1,5 @@
 using CentreLoisirs.Pages;
+using CentreLoisirs.Singletons;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -14,10 +15,26 @@ namespace CentreLoisirs
         {
             InitializeComponent();
 
+            SessionSingleton.SessionModifiee += MettreAJourNavigationAdministrateur;
+            MettreAJourNavigationAdministrateur();
+
             ExtendsContentIntoTitleBar = true;
             SetTitleBar(AppTitleBar);
             AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
             AppWindow.SetIcon("Assets/AppIcon.ico");
+        }
+
+        private void MettreAJourNavigationAdministrateur()
+        {
+            ConnexionAdministrateurItem.Visibility =
+                SessionSingleton.EstAdministrateur
+                    ? Visibility.Collapsed
+                    : Visibility.Visible;
+
+            DeconnexionAdministrateurItem.Visibility =
+                SessionSingleton.EstAdministrateur
+                    ? Visibility.Visible
+                    : Visibility.Collapsed;
         }
 
         private void TitleBar_PaneToggleRequested(TitleBar sender, object args)
@@ -54,6 +71,11 @@ namespace CentreLoisirs
                         break;
                     case "Login":
                         NavFrame.Navigate(typeof(Login));
+                        break;
+                    case "Logout":
+                        SessionSingleton.Deconnecter();
+                        NavView.SelectedItem = NavView.MenuItems[0];
+                        NavFrame.Navigate(typeof(AffichageActivite));
                         break;
                     default:
                         throw new InvalidOperationException($"Unknown navigation item tag: {item.Tag}");

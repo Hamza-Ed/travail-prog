@@ -3,10 +3,14 @@
     x:Class="CentreLoisirs.Pages.ModificationActivite"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="using:CentreLoisirs.Converters"
     xmlns:local="using:CentreLoisirs.Pages"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
+    <Page.Resources>
+        <converters:AdministrateurVisibilityConverter x:Key="AdministrateurVisibilityConverter" />
+    </Page.Resources>
 
     <ScrollViewer>
         <StackPanel
@@ -50,6 +54,7 @@
 
             <Button
                 Content="Enregistrer les modifications"
+                Visibility="{Binding Converter={StaticResource AdministrateurVisibilityConverter}}"
                 HorizontalAlignment="Stretch"
                 Click="BtnModifier_Click"/>
 

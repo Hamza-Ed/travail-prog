@@ -55,6 +55,7 @@
                         <Button
                             Grid.Column="0"
                             Content="Actualiser"
+                            Visibility="{Binding Converter={StaticResource AdministrateurVisibilityConverter}}"
                             HorizontalAlignment="Stretch"
                             Click="Actualiser_Click"/>
 

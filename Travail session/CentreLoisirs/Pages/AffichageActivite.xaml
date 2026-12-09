@@ -59,6 +59,7 @@
 
             <Button
                 Content="Actualiser"
+                Visibility="{Binding Converter={StaticResource AdministrateurVisibilityConverter}}"
                 Click="Actualiser_Click"/>
 
         </StackPanel>

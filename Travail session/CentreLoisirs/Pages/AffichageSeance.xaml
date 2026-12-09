@@ -22,7 +22,7 @@
         <Grid>
             <TextBlock Text="Séances" Style="{StaticResource TitleTextBlockStyle}"/>
             <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
-                <Button Content="Actualiser" Click="Actualiser_Click"/>
+                <Button Content="Actualiser" Visibility="{Binding Converter={StaticResource AdministrateurVisibilityConverter}}" Click="Actualiser_Click"/>
                 <Button Content="Ajouter une séance"
                         Visibility="{Binding Converter={StaticResource AdministrateurVisibilityConverter}}"
                         Style="{StaticResource AccentButtonStyle}"
