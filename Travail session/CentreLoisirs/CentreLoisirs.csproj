@@ -27,10 +27,8 @@
     <None Remove="Pages\ModificationActivite.xaml" />
     <None Remove="Pages\ModificationTypeActivite.xaml" />
     <None Remove="Pages\ModificationSeance.xaml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Page Remove="Pages\Inscription.xaml" />
-    <Page Remove="Pages\Login.xaml" />
+    <None Remove="Pages\Inscription.xaml" />
+    <None Remove="Pages\Login.xaml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -73,14 +71,12 @@
     <PackageReference Include="MySql.Data" Version="26.10.0" />
   </ItemGroup>
   <ItemGroup>
-    <None Update="Pages\Inscription.xaml">
+    <Page Update="Pages\Login.xaml">
       <Generator>MSBuild:Compile</Generator>
-    </None>
-    <None Update="Pages\Login.xaml">
+    </Page>
+    <Page Update="Pages\Inscription.xaml">
       <Generator>MSBuild:Compile</Generator>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
+    </Page>
     <Page Update="Pages\ModificationSeance.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
