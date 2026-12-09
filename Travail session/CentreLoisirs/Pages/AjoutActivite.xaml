@@ -62,7 +62,8 @@
                               Height="38"
                               Padding="8"
                               Margin="0,5,0,0"
-                               DisplayMemberPath="NomType"/>
+                              DisplayMemberPath="NomType"
+                              SelectedValuePath="IdTypeActivite"/>
 
                     <TextBlock x:Name="errTypeActivite"
                                Foreground="Red"

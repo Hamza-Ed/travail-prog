@@ -73,6 +73,10 @@ public sealed partial class ModificationActivite : Page
         }
 
         if (string.IsNullOrWhiteSpace(txtNom.Text) ||
+            double.IsNaN(numCout.Value) ||
+            double.IsNaN(numPrix.Value) ||
+            numCout.Value < 0 ||
+            numPrix.Value < 0 ||
             cmbTypeActivite.SelectedItem is not TypeActivite typeActivite)
         {
             txtErreur.Text = "Veuillez remplir tous les champs obligatoires.";
@@ -97,7 +101,8 @@ public sealed partial class ModificationActivite : Page
         }
         else
         {
-            txtErreur.Text = "Erreur lors de la modification de l'activité.";
+            txtErreur.Text = "Erreur lors de la modification de l'activité : "
+                + ActiviteSingleton.Instance.MessageErreur;
         }
     }
 }

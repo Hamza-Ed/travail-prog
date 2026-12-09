@@ -97,6 +97,7 @@ namespace CentreLoisirs.Singletons
         public Activite GetActivite(int id)
         {
             Activite activite = null;
+            MessageErreur = string.Empty;
 
             try
             {
@@ -110,6 +111,7 @@ namespace CentreLoisirs.Singletons
                 commande.CommandText = @"
                     SELECT
                         a.idActivite,
+                        a.idAdministrateur,
                         a.nom,
                         COALESCE(t.nomType, '') AS nomType,
                         COALESCE(a.urlImage, '') AS urlImage,
@@ -146,6 +148,7 @@ namespace CentreLoisirs.Singletons
             }
             catch (MySqlException ex)
             {
+                MessageErreur = ex.Message;
                 System.Diagnostics.Debug.WriteLine(ex.Message);
             }
 
@@ -232,6 +235,8 @@ namespace CentreLoisirs.Singletons
         // MODIFIER UNE ACTIVITE
         public bool ModifierActivite(Activite activite)
         {
+            MessageErreur = string.Empty;
+
             try
             {
                 using MySqlConnection con =
@@ -266,6 +271,7 @@ namespace CentreLoisirs.Singletons
             }
             catch (MySqlException ex)
             {
+                MessageErreur = ex.Message;
                 System.Diagnostics.Debug.WriteLine(ex.Message);
                 return false;
             }
@@ -274,6 +280,8 @@ namespace CentreLoisirs.Singletons
         // SUPPRIMER UNE ACTIVITE
         public bool SupprimerActivite(int id)
         {
+            MessageErreur = string.Empty;
+
             try
             {
                 using MySqlConnection con =
@@ -296,6 +304,7 @@ namespace CentreLoisirs.Singletons
             }
             catch (MySqlException ex)
             {
+                MessageErreur = ex.Message;
                 System.Diagnostics.Debug.WriteLine(ex.Message);
                 return false;
             }

@@ -187,7 +187,7 @@ namespace CentreLoisirs.Pages
                     {
                         MessageStatut.Text =
                             "Impossible de supprimer cette activité. "
-                            + "Vérifiez si des séances y sont associées.";
+                            + ActiviteSingleton.Instance.MessageErreur;
                     }
                 }
             }
