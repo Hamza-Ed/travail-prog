@@ -291,7 +291,7 @@ namespace CentreLoisirs.Singletons
             }
         }
 
-        // SUPPRIMER UNE ACTIVITE
+        // SUPPRIMER UNE ACTIVITE ET SES SEANCES/INSCRIPTIONS
         public bool SupprimerActivite(int id)
         {
             MessageErreur = string.Empty;
@@ -301,18 +301,66 @@ namespace CentreLoisirs.Singletons
                 using MySqlConnection con =
                     new MySqlConnection(connectionString);
 
-                using MySqlCommand commande = new MySqlCommand();
-
-                commande.Connection = con;
-
-                commande.CommandText =
-                    "DELETE FROM Activite WHERE idActivite = @id";
-
-                commande.Parameters.AddWithValue("@id", id);
-
                 con.Open();
 
-                int i = commande.ExecuteNonQuery();
+                using MySqlTransaction transaction = con.BeginTransaction();
+
+                List<int> idsSeances = new List<int>();
+
+                using MySqlCommand commandeRechercheSeances = new MySqlCommand
+                {
+                    Connection = con,
+                    Transaction = transaction,
+                    CommandText = @"
+                        SELECT idSeance
+                        FROM Seance
+                        WHERE idActivite = @id"
+                };
+                commandeRechercheSeances.Parameters.AddWithValue("@id", id);
+
+                using (MySqlDataReader lecteur = commandeRechercheSeances.ExecuteReader())
+                {
+                    while (lecteur.Read())
+                    {
+                        idsSeances.Add(lecteur.GetInt32("idSeance"));
+                    }
+                }
+
+                foreach (int idSeance in idsSeances)
+                {
+                    using MySqlCommand commandeInscriptions = new MySqlCommand
+                    {
+                        Connection = con,
+                        Transaction = transaction,
+                        CommandText =
+                            "DELETE FROM InscriptionSeance WHERE idSeance = @idSeance"
+                    };
+                    commandeInscriptions.Parameters.AddWithValue("@idSeance", idSeance);
+                    commandeInscriptions.ExecuteNonQuery();
+                }
+
+                using MySqlCommand commandeSeances = new MySqlCommand
+                {
+                    Connection = con,
+                    Transaction = transaction,
+                    CommandText =
+                        "DELETE FROM Seance WHERE idActivite = @id"
+                };
+                commandeSeances.Parameters.AddWithValue("@id", id);
+                commandeSeances.ExecuteNonQuery();
+
+                using MySqlCommand commandeActivite = new MySqlCommand
+                {
+                    Connection = con,
+                    Transaction = transaction,
+                    CommandText =
+                        "DELETE FROM Activite WHERE idActivite = @id"
+                };
+                commandeActivite.Parameters.AddWithValue("@id", id);
+
+                int i = commandeActivite.ExecuteNonQuery();
+
+                transaction.Commit();
 
                 return i > 0;
             }

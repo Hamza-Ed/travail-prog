@@ -49,7 +49,6 @@
                     <Grid ColumnSpacing="10">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
 
                         <Button
@@ -59,14 +58,6 @@
                             HorizontalAlignment="Stretch"
                             Click="Actualiser_Click"/>
 
-                        <Button
-                            Grid.Column="1"
-                            Content="+ Ajouter un type d'activité"
-                            Visibility="{Binding Converter={StaticResource AdministrateurVisibilityConverter}}"
-                            HorizontalAlignment="Stretch"
-                            Click="AjouterTypeActivite_Click"
-                            Background="#2563EB"
-                            Foreground="White"/>
                     </Grid>
 
                 </StackPanel>

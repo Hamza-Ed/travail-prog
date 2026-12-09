@@ -110,6 +110,11 @@ public sealed partial class AffichageCategorie : Page
 
     private void Modifier_Click(object sender, RoutedEventArgs e)
     {
+        if (!SessionSingleton.EstAdministrateur)
+        {
+            return;
+        }
+
         if (sender is Button bouton &&
             bouton.DataContext is TypeActivite typeActivite)
         {
@@ -125,6 +130,11 @@ public sealed partial class AffichageCategorie : Page
 
     private async void Supprimer_Click(object sender, RoutedEventArgs e)
     {
+        if (!SessionSingleton.EstAdministrateur)
+        {
+            return;
+        }
+
         if (sender is Button bouton && bouton.DataContext is TypeActivite typeActivite)
         {
             ContentDialog confirmation = new ContentDialog
