@@ -16,6 +16,7 @@ namespace CentreLoisirs
     public partial class App : Application
     {
         private Window? _window;
+        public Window? MainWindow => _window;
 
         /// <summary>
         /// Initializes the singleton application object.  This is the first line of authored code

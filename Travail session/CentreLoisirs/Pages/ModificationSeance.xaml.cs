@@ -31,7 +31,7 @@ namespace CentreLoisirs.Pages
             
             InitializeComponent();
         }
-        // CHARGER LA SEANCE RECUE EN PARAMETRE
+        
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
@@ -71,7 +71,7 @@ namespace CentreLoisirs.Pages
             }
         }
 
-        // VALIDER LE FORMULAIRE
+        
         private bool ValiderFormulaire()
         {
             bool valide = true;
@@ -124,7 +124,7 @@ namespace CentreLoisirs.Pages
             zone.Visibility = Visibility.Visible;
         }
 
-        // ENREGISTRER
+        
         private void Enregistrer_Click(object sender, RoutedEventArgs e)
         {
             if (seanceAModifier == null || !ValiderFormulaire())
@@ -156,7 +156,7 @@ namespace CentreLoisirs.Pages
             }
         }
 
-        // ANNULER
+        
         private void Annuler_Click(object sender, RoutedEventArgs e)
         {
             Frame.Navigate(typeof(AffichageSeance));

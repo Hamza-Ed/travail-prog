@@ -66,6 +66,9 @@ namespace CentreLoisirs
                     case "Seances":
                         NavFrame.Navigate(typeof(AffichageSeance));
                         break;
+                    case "Statistiques":
+                        NavFrame.Navigate(typeof(Statistiques));
+                        break;
                     case "Inscription":
                         NavFrame.Navigate(typeof(Inscription));
                         break;

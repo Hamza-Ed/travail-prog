@@ -37,7 +37,7 @@ namespace CentreLoisirs.Pages
             ChargerSeances();
         }
 
-        // AFFICHER LES SEANCES
+
         private void ChargerSeances()
         {
             try
@@ -59,19 +59,19 @@ namespace CentreLoisirs.Pages
             }
         }
 
-        // ACTUALISER
+
         private void Actualiser_Click(object sender, RoutedEventArgs e)
         {
             ChargerSeances();
         }
 
-        // AJOUTER UNE SEANCE
+
         private void AjouterSeance_Click(object sender, RoutedEventArgs e)
         {
             Frame.Navigate(typeof(AjoutSeance));
         }
 
-        // VOIR LES DETAILS D'UNE SEANCE
+        
         private void Details_Click(object sender, RoutedEventArgs e)
         {
             if (sender is Button bouton &&
@@ -81,7 +81,7 @@ namespace CentreLoisirs.Pages
             }
         }
 
-        // MODIFIER UNE SEANCE
+        
         private void Modifier_Click(object sender, RoutedEventArgs e)
         {
             if (sender is Button bouton &&
@@ -91,7 +91,7 @@ namespace CentreLoisirs.Pages
             }
         }
 
-        // SUPPRIMER UNE SEANCE
+        
         private async void Supprimer_Click(object sender, RoutedEventArgs e)
         {
             if (sender is Button bouton && bouton.DataContext is Seance seance)
@@ -100,8 +100,7 @@ namespace CentreLoisirs.Pages
                 {
                     Title = "Supprimer une séance",
 
-                    Content = "Voulez-vous vraiment supprimer la séance de "
-                              //+ seance.NomActivite + " du " IMPORTANT on devra faire un join 
+                    Content = "Voulez-vous vraiment supprimer la séance "
                               + seance.DebutTexte + " ? "
                               + "Les inscriptions seront aussi supprimées.",
 

@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 using System.Text;
 using MySql.Data.MySqlClient;
 using CentreLoisirs.Models;
@@ -25,6 +27,109 @@ namespace CentreLoisirs.Singletons
                     instance = new SeanceSingleton();
 
                 return instance;
+            }
+        }
+
+        public RapportStatistiques? GetRapportStatistiques()
+        {
+            MessageErreur = string.Empty;
+            RapportStatistiques rapport = new RapportStatistiques();
+
+            try
+            {
+                using MySqlConnection con = new MySqlConnection(connectionString);
+                con.Open();
+
+                using (MySqlCommand commande = new MySqlCommand(@"
+                    SELECT
+                        a.idActivite,
+                        a.nom,
+                        COALESCE(a.prixVente, 0) AS prixParParticipant,
+                        COUNT(DISTINCT s.idSeance) AS nombreSeances,
+                        COUNT(i.numeroIdentification) AS nombreParticipants,
+                        AVG(i.noteAppreciation) AS moyenneNotes
+                    FROM Activite a
+                    LEFT JOIN Seance s
+                        ON s.idActivite = a.idActivite
+                    LEFT JOIN InscriptionSeance i
+                        ON i.idSeance = s.idSeance
+                    GROUP BY a.idActivite, a.nom, a.prixVente
+                    ORDER BY a.nom", con))
+                using (MySqlDataReader lecteur = commande.ExecuteReader())
+                {
+                    while (lecteur.Read())
+                    {
+                        rapport.Activites.Add(new StatistiqueActivite
+                        {
+                            NomActivite = lecteur.GetString("nom"),
+                            PrixParParticipant = lecteur.GetDecimal("prixParParticipant"),
+                            NombreSeances = lecteur.GetInt32("nombreSeances"),
+                            NombreParticipants = lecteur.GetInt32("nombreParticipants"),
+                            MoyenneNotes = lecteur.IsDBNull(lecteur.GetOrdinal("moyenneNotes"))
+                                ? null
+                                : lecteur.GetDouble("moyenneNotes")
+                        });
+                    }
+                }
+
+                if (rapport.Activites.Count > 0)
+                {
+                    rapport.NombreMaxSeances = rapport.Activites.Max(a => a.NombreSeances);
+                    if (rapport.NombreMaxSeances > 0)
+                    {
+                        rapport.ActivitesAvecLePlusDeSeances = rapport.Activites
+                            .First(a => a.NombreSeances == rapport.NombreMaxSeances)
+                            .NomActivite;
+                    }
+                }
+
+                using (MySqlCommand commande = new MySqlCommand(@"
+                    SELECT AVG(noteAppreciation)
+                    FROM InscriptionSeance
+                    WHERE noteAppreciation IS NOT NULL", con))
+                {
+                    object resultat = commande.ExecuteScalar();
+                    if (resultat != null && resultat != DBNull.Value)
+                        rapport.MoyenneNotesToutesActivites = Convert.ToDouble(resultat);
+                }
+
+                using (MySqlCommand commande = new MySqlCommand(@"
+                    SELECT YEAR(seances.dateHeureDebut) AS annee,
+                           MONTH(seances.dateHeureDebut) AS mois,
+                           AVG(seances.nombreParticipants) AS moyenneParticipants
+                    FROM (
+                        SELECT s.idSeance, s.dateHeureDebut,
+                               COUNT(i.numeroIdentification) AS nombreParticipants
+                        FROM Seance s
+                        LEFT JOIN InscriptionSeance i
+                            ON i.idSeance = s.idSeance
+                        GROUP BY s.idSeance, s.dateHeureDebut
+                    ) seances
+                    GROUP BY YEAR(seances.dateHeureDebut), MONTH(seances.dateHeureDebut)
+                    ORDER BY annee, mois", con))
+                using (MySqlDataReader lecteur = commande.ExecuteReader())
+                {
+                    while (lecteur.Read())
+                    {
+                        int annee = lecteur.GetInt32("annee");
+                        int mois = lecteur.GetInt32("mois");
+                        rapport.MoyennesMensuelles.Add(new StatistiqueMois
+                        {
+                            Mois = new DateTime(annee, mois, 1).ToString(
+                                "MMMM yyyy",
+                                CultureInfo.GetCultureInfo("fr-CA")),
+                            MoyenneParticipants = lecteur.GetDouble("moyenneParticipants")
+                        });
+                    }
+                }
+
+                return rapport;
+            }
+            catch (MySqlException ex)
+            {
+                MessageErreur = ex.Message;
+                System.Diagnostics.Debug.WriteLine(ex.Message);
+                return null;
             }
         }
 

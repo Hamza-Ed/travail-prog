@@ -33,7 +33,7 @@ public sealed partial class AffichageCategorie : Page
         ChargerTypesActivite();
     }
 
-    // AFFICHER LES TYPES D'ACTIVITE
+
     private void ChargerTypesActivite()
     {
         try
@@ -54,14 +54,13 @@ public sealed partial class AffichageCategorie : Page
         }
     }
 
-    // AFFICHER LA LISTE
+
     private void AfficherListe(List<TypeActivite> liste)
     {
         ListeTypeActivites.ItemsSource = null;
         ListeTypeActivites.ItemsSource = liste;
     }
 
-    // RECHERCHER UN TYPE D'ACTIVITE
     private void RechercheTypeActivite_TextChanged(
         object sender,
         TextChangedEventArgs e)
@@ -91,7 +90,7 @@ public sealed partial class AffichageCategorie : Page
             resultat.Count + " résultat(s).";
     }
 
-    // ACTUALISER
+
     private void Actualiser_Click(
         object sender,
         RoutedEventArgs e)
@@ -100,7 +99,7 @@ public sealed partial class AffichageCategorie : Page
         ChargerTypesActivite();
     }
 
-    // AJOUTER UN TYPE D'ACTIVITE
+
     private void AjouterTypeActivite_Click(
         object sender,
         RoutedEventArgs e)
@@ -108,7 +107,7 @@ public sealed partial class AffichageCategorie : Page
         Frame.Navigate(typeof(AjoutCategorie));
     }
 
-    // MODIFIER UN TYPE D'ACTIVITE
+
     private void Modifier_Click(object sender, RoutedEventArgs e)
     {
         if (sender is Button bouton &&
@@ -123,7 +122,7 @@ public sealed partial class AffichageCategorie : Page
         Frame.Navigate(typeof(ModificationCategorie), typeActivite.IdTypeActivite);
     }
 
-    // SUPPRIMER UN TYPE D'ACTIVITE
+
     private async void Supprimer_Click(object sender, RoutedEventArgs e)
     {
         if (sender is Button bouton && bouton.DataContext is TypeActivite typeActivite)
@@ -164,7 +163,7 @@ public sealed partial class AffichageCategorie : Page
                 {
                     MessageStatut.Text =
                         "Impossible de supprimer ce type d'activité. "
-                        + "Vérifiez si des séances y sont associées.";
+                        + "Vérifiez si des activités sont associées.";
                 }
             }
         }

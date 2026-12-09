@@ -32,7 +32,7 @@ namespace CentreLoisirs.Pages
             ListeAdherents.ItemsSource = SeanceSingleton.Instance.GetAdherentsChoix();
         }
 
-        // VALIDER LE FORMULAIRE
+        
         private bool ValiderFormulaire()
         {
             bool valide = true;
@@ -85,7 +85,7 @@ namespace CentreLoisirs.Pages
             zone.Visibility = Visibility.Visible;
         }
 
-        // ENREGISTRER
+        
         private void Enregistrer_Click(object sender, RoutedEventArgs e)
         {
             if (!ValiderFormulaire())
@@ -120,7 +120,7 @@ namespace CentreLoisirs.Pages
             }
         }
 
-        // ANNULER
+        
         private void Annuler_Click(object sender, RoutedEventArgs e)
         {
             Frame.Navigate(typeof(AffichageSeance));

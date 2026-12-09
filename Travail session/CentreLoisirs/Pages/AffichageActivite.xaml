@@ -62,6 +62,10 @@
                 Visibility="{x:Bind VisibiliteAdministrateur, Mode=OneWay}"
                 Click="Actualiser_Click"/>
 
+            <Button
+                Content="Exporter en CSV"
+                Click="ExporterCsv_Click"/>
+
         </StackPanel>
 
         <!-- ACTIVITIES LIST -->

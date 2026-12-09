@@ -10,8 +10,10 @@ using Microsoft.UI.Xaml.Navigation;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.IO;
+using System.Globalization;
 using System.Linq;
+using Windows.Storage.Pickers;
+using WinRT.Interop;
 using System.Runtime.InteropServices.WindowsRuntime;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
@@ -40,7 +42,7 @@ namespace CentreLoisirs.Pages
             ChargerActivites();
         }
 
-        // AFFICHER LES ACTIVITES
+
         private void ChargerActivites()
         {
             try
@@ -63,14 +65,14 @@ namespace CentreLoisirs.Pages
             }
         }
 
-        // AFFICHER LA LISTE
+
         private void AfficherListe(List<Activite> liste)
         {
             ListeActivites.ItemsSource = null;
             ListeActivites.ItemsSource = liste;
         }
 
-        // RECHERCHER UNE ACTIVITE
+
         private void RechercheActivite_TextChanged(
             object sender,
             TextChangedEventArgs e)
@@ -96,7 +98,7 @@ namespace CentreLoisirs.Pages
                 resultat.Count + " résultat(s).";
         }
 
-        // ACTUALISER
+
         private void Actualiser_Click(
             object sender,
             RoutedEventArgs e)
@@ -105,7 +107,70 @@ namespace CentreLoisirs.Pages
             ChargerActivites();
         }
 
-        // AJOUTER UNE ACTIVITE
+
+        private async void ExporterCsv_Click(object sender, RoutedEventArgs e)
+        {
+            var picker = new FileSavePicker();
+            var hWnd = WindowNative.GetWindowHandle(
+                ((CentreLoisirs.App)Application.Current).MainWindow!);
+            InitializeWithWindow.Initialize(picker, hWnd);
+
+            picker.SuggestedFileName = "Activites";
+            picker.FileTypeChoices.Add("Fichier CSV", new List<string> { ".csv" });
+
+            Windows.Storage.StorageFile fichier = await picker.PickSaveFileAsync();
+            if (fichier != null)
+            {
+                var lignes = new List<string>
+                {
+                    LigneCsv(
+                        "IdActivite",
+                        "IdTypeActivite",
+                        "Nom",
+                        "Type",
+                        "UrlImage",
+                        "CoutOrganisation",
+                        "PrixVente",
+                        "NoteMoyenne")
+                };
+
+                foreach (Activite activite in activites)
+                {
+                    lignes.Add(LigneCsv(
+                        activite.IdActivite.ToString(CultureInfo.InvariantCulture),
+                        activite.IdTypeActivite.ToString(CultureInfo.InvariantCulture),
+                        activite.Nom,
+                        activite.Type,
+                        activite.urlImage,
+                        activite.CoutOrganisation.ToString(CultureInfo.InvariantCulture),
+                        activite.PrixVente.ToString(CultureInfo.InvariantCulture),
+                        activite.NoteMoyenne.ToString(CultureInfo.InvariantCulture)));
+                }
+
+                string contenuCsv = string.Join(Environment.NewLine, lignes);
+                using (var flux = await fichier.OpenAsync(Windows.Storage.FileAccessMode.ReadWrite))
+                {
+                    flux.Size = 0;
+                    flux.Seek(0);
+
+                    using (var writer = new Windows.Storage.Streams.DataWriter(flux))
+                    {
+                        writer.UnicodeEncoding = Windows.Storage.Streams.UnicodeEncoding.Utf8;
+                        writer.WriteString(contenuCsv);
+                        await writer.StoreAsync();
+                        await writer.FlushAsync();
+                    }
+                }
+            }
+        }
+
+        private static string LigneCsv(params string[] champs)
+        {
+            return string.Join(";", champs.Select(champ =>
+                "\"" + (champ ?? string.Empty).Replace("\"", "\"\"") + "\""));
+        }
+
+
         private void AjouterActivite_Click(
             object sender,
             RoutedEventArgs e)
@@ -113,7 +178,7 @@ namespace CentreLoisirs.Pages
             Frame.Navigate(typeof(AjoutActivite));
         }
 
-        // VOIR LES DETAILS
+
         
         private void Details_Click(object sender, RoutedEventArgs e)
         {
@@ -130,7 +195,7 @@ namespace CentreLoisirs.Pages
         }
 
 
-        // MODIFIER UNE ACTIVITE
+
         private void Modifier_Click(object sender, RoutedEventArgs e)
         {
             if (sender is Button bouton &&
@@ -145,7 +210,7 @@ namespace CentreLoisirs.Pages
             Frame.Navigate(typeof(ModificationActivite), activite.IdActivite);
         }
 
-        // SUPPRIMER UNE ACTIVITE
+
         private async void Supprimer_Click(object sender,RoutedEventArgs e)
         {
             if (sender is Button bouton && bouton.DataContext is Activite activite)
