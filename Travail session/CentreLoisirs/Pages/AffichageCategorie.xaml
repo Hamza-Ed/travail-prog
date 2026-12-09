@@ -89,9 +89,7 @@
 
                 <ListView
                     x:Name="ListeTypeActivites"
-                    IsItemClickEnabled="True"
-                    SelectionMode="None"
-                    ItemClick="ListeTypeActivites_ItemClick">
+                    SelectionMode="None">
 
                     <ListView.ItemTemplate>
                         <DataTemplate>

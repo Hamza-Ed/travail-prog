@@ -86,6 +86,7 @@ namespace CentreLoisirs.Singletons
         public Seance GetSeance(int id)
         {
             Seance seance = null;
+            MessageErreur = string.Empty;
 
             try
             {
@@ -122,7 +123,7 @@ namespace CentreLoisirs.Singletons
                     {
                         IdSeance = r.GetInt32("idSeance"),
                         IdActivite = r.GetInt32("idActivite"),
-                        
+                        NomActivite = r.GetString("nom"),
                         DateHeureDebut = r.GetDateTime("dateHeureDebut"),
                         DateHeureFin = r.GetDateTime("dateHeureFin"),
                         NbPlacesMax = r.GetInt32("nbPlacesMax"),
@@ -132,10 +133,55 @@ namespace CentreLoisirs.Singletons
             }
             catch (MySqlException ex)
             {
+                MessageErreur = ex.Message;
                 System.Diagnostics.Debug.WriteLine(ex.Message);
             }
 
             return seance;
+        }
+
+        // AFFICHER LES ADHERENTS INSCRITS A UNE SEANCE
+        public List<Adherent> GetAdherentsInscrits(int idSeance)
+        {
+            List<Adherent> adherents = new List<Adherent>();
+            MessageErreur = string.Empty;
+
+            try
+            {
+                using MySqlConnection con =
+                    new MySqlConnection(connectionString);
+
+                using MySqlCommand commande = new MySqlCommand();
+                commande.Connection = con;
+                commande.CommandText = @"
+                    SELECT a.numeroIdentification, a.prenom, a.nom
+                    FROM InscriptionSeance i
+                    INNER JOIN Adherent a
+                        ON i.numeroIdentification = a.numeroIdentification
+                    WHERE i.idSeance = @idSeance
+                    ORDER BY a.nom, a.prenom";
+                commande.Parameters.AddWithValue("@idSeance", idSeance);
+
+                con.Open();
+
+                using MySqlDataReader r = commande.ExecuteReader();
+                while (r.Read())
+                {
+                    adherents.Add(new Adherent
+                    {
+                        NumeroIdentification = r.GetString("numeroIdentification"),
+                        Prenom = r.GetString("prenom"),
+                        Nom = r.GetString("nom")
+                    });
+                }
+            }
+            catch (MySqlException ex)
+            {
+                MessageErreur = ex.Message;
+                System.Diagnostics.Debug.WriteLine(ex.Message);
+            }
+
+            return adherents;
         }
 
         // AFFICHER LES ACTIVITES (POUR LE CHOIX)

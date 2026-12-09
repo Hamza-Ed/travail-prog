@@ -130,9 +130,7 @@
                 <ListView
                     Grid.Row="1"
                     x:Name="ListeActivites"
-                    SelectionMode="None"
-                    IsItemClickEnabled="True"
-                    ItemClick="ListeActivites_ItemClick">
+                    SelectionMode="None">
 
                     <ListView.ItemTemplate>
 
@@ -180,7 +178,7 @@
 
                                 <TextBlock
                                     Grid.Column="4"
-                                    Text="{Binding MoyenneNotes}"
+                                    Text="{Binding NoteMoyenne}"
                                     VerticalAlignment="Center"/>
 
                                 <StackPanel

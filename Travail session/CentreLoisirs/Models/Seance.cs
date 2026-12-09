@@ -18,5 +18,7 @@ namespace CentreLoisirs.Models
         }
 
         public string DebutTexte => DateHeureDebut.ToString("dd/MM/yyyy HH:mm");
+        public string FinTexte => DateHeureFin.ToString("dd/MM/yyyy HH:mm");
+        public string PlacesTexte => NbPlacesDisponibles + " restantes";
     }
 }

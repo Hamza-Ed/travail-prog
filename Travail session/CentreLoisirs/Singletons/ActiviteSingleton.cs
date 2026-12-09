@@ -57,7 +57,14 @@ namespace CentreLoisirs.Singletons
                         COALESCE(a.coutOrganisation, 0) AS coutOrganisation,
                         COALESCE(a.prixVente, 0) AS prixVente,
                         a.idTypeActivite,
-                        0 AS moyenne_notes
+                        COALESCE((
+                            SELECT AVG(i.noteAppreciation)
+                            FROM Seance s
+                            INNER JOIN InscriptionSeance i
+                                ON i.idSeance = s.idSeance
+                            WHERE s.idActivite = a.idActivite
+                              AND i.noteAppreciation IS NOT NULL
+                        ), 0) AS moyenne_notes
                     FROM Activite a
                     LEFT JOIN TypeActivite t
                         ON a.idTypeActivite = t.idTypeActivite";
@@ -118,7 +125,14 @@ namespace CentreLoisirs.Singletons
                         COALESCE(a.coutOrganisation, 0) AS coutOrganisation,
                         COALESCE(a.prixVente, 0) AS prixVente,
                         a.idTypeActivite,
-                        0 AS moyenne_notes
+                        COALESCE((
+                            SELECT AVG(i.noteAppreciation)
+                            FROM Seance s
+                            INNER JOIN InscriptionSeance i
+                                ON i.idSeance = s.idSeance
+                            WHERE s.idActivite = a.idActivite
+                              AND i.noteAppreciation IS NOT NULL
+                        ), 0) AS moyenne_notes
                     FROM Activite a
                     LEFT JOIN TypeActivite t
                         ON a.idTypeActivite = t.idTypeActivite

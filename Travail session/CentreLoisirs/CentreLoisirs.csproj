@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
@@ -24,6 +24,7 @@
     <None Remove="Pages\AjoutTypeActivite.xaml" />
     <None Remove="Pages\AjoutSeance.xaml" />
     <None Remove="Pages\DetailsActivite.xaml" />
+    <None Remove="Pages\DetailSeance.xaml" />
     <None Remove="Pages\ModificationActivite.xaml" />
     <None Remove="Pages\ModificationTypeActivite.xaml" />
     <None Remove="Pages\ModificationSeance.xaml" />
@@ -71,6 +72,11 @@
     <PackageReference Include="MySql.Data" Version="26.10.0" />
   </ItemGroup>
   <ItemGroup>
+    <Page Update="Pages\DetailSeance.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
     <Page Update="Pages\Login.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -115,6 +121,7 @@
     <Page Update="Pages\ModificationActivite.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
+  
   </ItemGroup>
   <ItemGroup>
     <Page Update="Pages\AjoutActivite.xaml">
@@ -126,7 +133,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
-
   <!--
     Defining the "HasPackageAndPublishMenuAddedByProject" property here allows the Solution
     Explorer "Package and Publish" context menu entry to be enabled for this project even if

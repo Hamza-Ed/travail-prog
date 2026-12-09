@@ -113,12 +113,6 @@ namespace CentreLoisirs.Pages
             Frame.Navigate(typeof(AjoutActivite));
         }
 
-        private void ListeActivites_ItemClick(object sender, ItemClickEventArgs e)
-        {
-            if (e.ClickedItem is Activite activite)
-                OuvrirModification(activite);
-        }
-
         // VOIR LES DETAILS
         
         private void Details_Click(object sender, RoutedEventArgs e)

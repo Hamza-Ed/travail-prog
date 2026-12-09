@@ -108,14 +108,6 @@ public sealed partial class AffichageCategorie : Page
         Frame.Navigate(typeof(AjoutCategorie));
     }
 
-    private void ListeTypeActivites_ItemClick(object sender, ItemClickEventArgs e)
-    {
-        if (e.ClickedItem is TypeActivite typeActivite)
-            OuvrirModification(typeActivite);
-    }
-
-
-
     // MODIFIER UN TYPE D'ACTIVITE
     private void Modifier_Click(object sender, RoutedEventArgs e)
     {

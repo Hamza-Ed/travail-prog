@@ -71,6 +71,16 @@ namespace CentreLoisirs.Pages
             Frame.Navigate(typeof(AjoutSeance));
         }
 
+        // VOIR LES DETAILS D'UNE SEANCE
+        private void Details_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button bouton &&
+                bouton.DataContext is Seance seance)
+            {
+                Frame.Navigate(typeof(DetailSeance), seance.IdSeance);
+            }
+        }
+
         // MODIFIER UNE SEANCE
         private void Modifier_Click(object sender, RoutedEventArgs e)
         {
