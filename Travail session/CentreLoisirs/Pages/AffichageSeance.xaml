@@ -3,10 +3,14 @@
     x:Class="CentreLoisirs.Pages.AffichageSeance"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="using:CentreLoisirs.Converters"
     xmlns:local="using:CentreLoisirs.Pages"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
+    <Page.Resources>
+        <converters:AdministrateurVisibilityConverter x:Key="AdministrateurVisibilityConverter" />
+    </Page.Resources>
 
     <Grid Padding="24" RowSpacing="12">
         <Grid.RowDefinitions>
@@ -20,6 +24,7 @@
             <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
                 <Button Content="Actualiser" Click="Actualiser_Click"/>
                 <Button Content="Ajouter une séance"
+                        Visibility="{Binding Converter={StaticResource AdministrateurVisibilityConverter}}"
                         Style="{StaticResource AccentButtonStyle}"
                         Click="AjouterSeance_Click"/>
             </StackPanel>
@@ -45,8 +50,8 @@
                         <TextBlock Grid.Column="3" Text="{Binding PlacesTexte}"/>
 
                         <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="8">
-                            <Button Content="Modifier" Click="Modifier_Click"/>
-                            <Button Content="Supprimer" Click="Supprimer_Click"/>
+                            <Button Content="Modifier" Visibility="{Binding Converter={StaticResource AdministrateurVisibilityConverter}}" Click="Modifier_Click"/>
+                            <Button Content="Supprimer" Visibility="{Binding Converter={StaticResource AdministrateurVisibilityConverter}}" Click="Supprimer_Click"/>
                         </StackPanel>
                     </Grid>
                 </DataTemplate>

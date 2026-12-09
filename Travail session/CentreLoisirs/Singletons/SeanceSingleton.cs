@@ -211,6 +211,78 @@ namespace CentreLoisirs.Singletons
             return adherents;
         }
 
+        public bool InscrireAdherent(int idSeance, string numeroIdentification)
+        {
+            MessageErreur = string.Empty;
+
+            try
+            {
+                using MySqlConnection con = new MySqlConnection(connectionString);
+                con.Open();
+
+                using MySqlTransaction transaction = con.BeginTransaction();
+                using MySqlCommand verification = new MySqlCommand(@"
+                    SELECT s.nbPlacesMax, s.nbPlacesOccupees,
+                           EXISTS (SELECT 1 FROM InscriptionSeance
+                                   WHERE idSeance = @idSeance
+                                     AND numeroIdentification = @numero) AS dejaInscrit
+                    FROM Seance s
+                    WHERE s.idSeance = @idSeance
+                    FOR UPDATE", con, transaction);
+                verification.Parameters.AddWithValue("@idSeance", idSeance);
+                verification.Parameters.AddWithValue("@numero", numeroIdentification);
+
+                using MySqlDataReader lecteur = verification.ExecuteReader();
+                if (!lecteur.Read())
+                {
+                    MessageErreur = "La séance sélectionnée n'existe pas.";
+                    return false;
+                }
+
+                int placesMax = lecteur.GetInt32("nbPlacesMax");
+                int placesOccupees = lecteur.GetInt32("nbPlacesOccupees");
+                bool dejaInscrit = lecteur.GetBoolean("dejaInscrit");
+                lecteur.Close();
+
+                if (dejaInscrit)
+                {
+                    MessageErreur = "Cet adhérent est déjà inscrit à cette séance.";
+                    return false;
+                }
+
+                if (placesOccupees >= placesMax)
+                {
+                    MessageErreur = "Cette séance est complète.";
+                    return false;
+                }
+
+                using MySqlCommand inscription = new MySqlCommand(@"
+                    INSERT INTO InscriptionSeance
+                    (numeroIdentification, idSeance)
+                    VALUES (@numero, @idSeance)", con, transaction);
+                inscription.Parameters.AddWithValue("@numero", numeroIdentification);
+                inscription.Parameters.AddWithValue("@idSeance", idSeance);
+                inscription.ExecuteNonQuery();
+
+                using MySqlCommand miseAJour = new MySqlCommand(@"
+                    UPDATE Seance
+                    SET nbPlacesOccupees = nbPlacesOccupees + 1,
+                        nbPlaceDisponible = nbPlacesMax - (nbPlacesOccupees + 1)
+                    WHERE idSeance = @idSeance", con, transaction);
+                miseAJour.Parameters.AddWithValue("@idSeance", idSeance);
+                miseAJour.ExecuteNonQuery();
+
+                transaction.Commit();
+                return true;
+            }
+            catch (MySqlException ex)
+            {
+                MessageErreur = ex.Message;
+                System.Diagnostics.Debug.WriteLine(ex.Message);
+                return false;
+            }
+        }
+
         // AFFICHER LES NUMEROS DES ADHERENTS INSCRITS A UNE SEANCE
         public List<string> GetNumerosInscrits(int idSeance)
         {

@@ -28,6 +28,10 @@
     <None Remove="Pages\ModificationTypeActivite.xaml" />
     <None Remove="Pages\ModificationSeance.xaml" />
   </ItemGroup>
+  <ItemGroup>
+    <Page Remove="Pages\Inscription.xaml" />
+    <Page Remove="Pages\Login.xaml" />
+  </ItemGroup>
 
   <ItemGroup>
     <Content Include="Assets\SplashScreen.scale-200.png" />
@@ -67,6 +71,14 @@
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="*" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="*" />
     <PackageReference Include="MySql.Data" Version="26.10.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Pages\Inscription.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </None>
+    <None Update="Pages\Login.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Pages\ModificationSeance.xaml">

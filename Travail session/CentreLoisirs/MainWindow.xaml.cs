@@ -49,6 +49,12 @@ namespace CentreLoisirs
                     case "Seances":
                         NavFrame.Navigate(typeof(AffichageSeance));
                         break;
+                    case "Inscription":
+                        NavFrame.Navigate(typeof(Inscription));
+                        break;
+                    case "Login":
+                        NavFrame.Navigate(typeof(Login));
+                        break;
                     default:
                         throw new InvalidOperationException($"Unknown navigation item tag: {item.Tag}");
                 }
